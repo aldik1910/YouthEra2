@@ -149,7 +149,7 @@
       const heads=tx('rHead'),blocks=[];
       for(const line of repLast.text.replace(/\*\*/g,'').split(/\n+/).map(x=>x.trim()).filter(Boolean)){
         const m=line.match(/^([^:]{2,30}):\s*(.*)$/);
-        if(m&&heads.some(h=>m[1].toLowerCase().startsWith(h.toLowerCase().slice(0,4))))blocks.push([m[1],m[2]]);
+        if(m&&heads.some(h=>m[1].toLowerCase().startsWith(h.toLowerCase().slice(0,4))))blocks.push([m[1],m[2].charAt(0).toUpperCase()+m[2].slice(1)]);
         else if(blocks.length)blocks[blocks.length-1][1]+=' '+line;else blocks.push(['',line]);
       }
       for(const [h,b] of blocks){const d=document.createElement('div');d.className='ai-rep-b';
