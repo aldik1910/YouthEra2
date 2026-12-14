@@ -1,0 +1,76 @@
+/* Тамыр · «не плоский» слой фонов (идеи из подборки «22 backgrounds»):
+   тепловой градиент + горизонтали на главной, рифлёное стекло у карточек, сетка-чертёж, полутон, зерно.
+   Подключён последним. Чтобы откатить — убрать <link href="texture.css"> из index.html. */
+
+/* --- 1. Главная: тепловой градиент «небо над степью» + горизонтали --- */
+#p-home::after{
+ content:"";position:absolute;inset:0 0 auto;height:980px;z-index:-2;pointer-events:none;
+ background:
+  radial-gradient(60% 55% at 12% 18%,light-dark(#bcd9ff,#1d4fa8) 0,transparent 70%),
+  radial-gradient(50% 50% at 88% 12%,light-dark(#b9f0e4,#0f6b78) 0,transparent 70%),
+  radial-gradient(55% 45% at 70% 70%,light-dark(#ffe3b3,#6b4a14) 0,transparent 72%),
+  radial-gradient(45% 40% at 20% 78%,light-dark(#d6f5c9,#1d5a3a) 0,transparent 70%);
+ filter:saturate(1.15);
+ -webkit-mask:linear-gradient(#000 62%,transparent);mask:linear-gradient(#000 62%,transparent)
+}
+body.t-dark #p-home::after{opacity:.75}
+#p-home::before{height:980px;opacity:.34}
+body.t-dark #p-home::before{opacity:.3;background:#cfe2ff}
+#p-city::before{opacity:.26}body.t-dark #p-city::before{opacity:.22;background:#cfe2ff}
+
+/* --- 2. Рифлёное стекло: карточки с цифрами --- */
+.rcpt,.res{
+ background:light-dark(rgb(255 255 255 / .62),rgb(22 32 56 / .62))!important;
+ -webkit-backdrop-filter:blur(18px) saturate(1.4);backdrop-filter:blur(18px) saturate(1.4);
+ border:1px solid light-dark(rgb(255 255 255 / .9),rgb(140 180 255 / .22));
+ box-shadow:0 30px 60px -34px light-dark(#174a9c,#000),inset 0 1px 0 light-dark(#fff,rgb(255 255 255 / .08));
+ overflow:hidden
+}
+.rcpt::after,.res::after{
+ content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;
+ background:repeating-linear-gradient(90deg,light-dark(rgb(255 255 255 / .55),rgb(255 255 255 / .05)) 0 1px,transparent 1px 7px,light-dark(rgb(30 80 160 / .05),rgb(0 0 0 / .12)) 7px 8px,transparent 8px 16px);
+ -webkit-mask:linear-gradient(115deg,#000,transparent 55%);mask:linear-gradient(115deg,#000,transparent 55%)
+}
+.res{position:sticky}.rcpt>*,.res>*{position:relative;z-index:1}
+
+/* --- 3. Сетка-чертёж: «Четыре шага» и плашки --- */
+#hSteps{
+ background-color:var(--alt);
+ background-image:
+  linear-gradient(light-dark(rgb(39 109 224 / .13),rgb(132 185 255 / .1)) 1px,transparent 1px),
+  linear-gradient(90deg,light-dark(rgb(39 109 224 / .13),rgb(132 185 255 / .1)) 1px,transparent 1px),
+  linear-gradient(light-dark(rgb(39 109 224 / .06),rgb(132 185 255 / .05)) 1px,transparent 1px),
+  linear-gradient(90deg,light-dark(rgb(39 109 224 / .06),rgb(132 185 255 / .05)) 1px,transparent 1px);
+ background-size:96px 96px,96px 96px,24px 24px,24px 24px
+}
+.tile,.sect{
+ background-image:radial-gradient(light-dark(rgb(39 109 224 / .14),rgb(132 185 255 / .12)) 1px,transparent 1.4px);
+ background-size:14px 14px
+}
+
+/* --- 4. Полутон: факты на вкладке «Проблема» --- */
+.fact{position:relative;overflow:hidden}
+.fact::after{
+ content:"";position:absolute;right:-30px;top:-30px;width:220px;height:220px;pointer-events:none;
+ background:radial-gradient(circle,var(--blue) 32%,transparent 36%) 0 0/12px 12px;opacity:.28;
+ -webkit-mask:radial-gradient(circle at 70% 30%,#000,transparent 68%);mask:radial-gradient(circle at 70% 30%,#000,transparent 68%)
+}
+.fact .n.hl{color:#e2572c}
+
+/* --- 5. Остальные страницы: мягкие горизонтали сверху --- */
+.page:not(.land):not(#p-city){position:relative;isolation:isolate}
+.page:not(.land):not(#p-city)::before{
+ content:"";position:absolute;inset:0 0 auto;height:360px;z-index:-1;pointer-events:none;
+ background:var(--blue);opacity:.14;
+ -webkit-mask:url(contours.svg) 30% 40%/1400px auto no-repeat,linear-gradient(#000 40%,transparent);
+ mask:url(contours.svg) 30% 40%/1400px auto no-repeat,linear-gradient(#000 40%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect
+}
+body.t-dark .page:not(.land):not(#p-city)::before{background:#cfe2ff;opacity:.12}
+
+/* --- 6. Зерно сильнее, чтобы фон читался как материал, а не заливка --- */
+body::after{opacity:.07}body.t-dark::after{opacity:.06}
+footer{background-image:radial-gradient(light-dark(rgb(0 0 0 / .08),rgb(255 255 255 / .06)) 1px,transparent 1.3px);background-size:6px 6px}
+
+@media(prefers-reduced-transparency:reduce){.rcpt,.res{-webkit-backdrop-filter:none;backdrop-filter:none;background:var(--card)!important}}
+@media print{#p-home::after,.page::before,.fact::after,.rcpt::after,.res::after{display:none}}

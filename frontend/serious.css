@@ -1,0 +1,78 @@
+/* Тамыр · строгий слой: шрифт Manrope, спокойный логотип, плоские кнопки без «пластика».
+   Подключён последним. Откатить — убрать <link href="serious.css"> из index.html. */
+body{--fb:Manrope,system-ui,-apple-system,"Segoe UI",sans-serif;--fh:var(--fb);font-weight:500;line-height:1.5;
+ --btn-r:10px;--btn-h:light-dark(#1f5fd0,#a9cdff)}
+h1,h2,h3,.page :is(h1,h2),.pos .big2,.hero h1{font-stretch:100%;font-weight:800;letter-spacing:-.035em}
+.page h3{font-weight:700;letter-spacing:-.02em}
+.hero h1::first-line{color:inherit}
+.hero h1{line-height:1.05}
+.big .n,.fact .n,.stat .n,.rr.tot b,.steps .k,.pos .lfact .n{font-stretch:100%;font-weight:800;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.rr b,.row b{font-weight:700;font-variant-numeric:tabular-nums}
+
+/* Логотип: тёмный текст, знак — строгий квадрат */
+.brand{color:var(--ink);font-weight:800;letter-spacing:-.03em;font-size:22px;gap:9px;font-stretch:100%}
+.brand svg{width:28px;height:28px;border-radius:7px}
+.brand svg rect{rx:84px}
+@media(max-width:760px){.brand{font-size:19px}.brand svg{width:24px;height:24px}}
+
+/* Навигация */
+.tabs a{font-weight:600;letter-spacing:-.01em;position:relative}
+.tabs a[aria-current=page]{color:var(--ink)}
+.tabs a[aria-current=page]::after{content:"";position:absolute;left:9px;right:9px;bottom:2px;height:2px;border-radius:2px;background:var(--blue)}
+.lang,.theme{border-radius:var(--btn-r)}
+.lang button{border-radius:8px;font-weight:700}
+
+/* Кнопки: плоские, без нижней «ступеньки», без капса */
+.cta:not(.link),.login{
+ background:var(--blue);color:light-dark(#fff,#0d1a33);border:1.5px solid transparent;border-radius:var(--btn-r);
+ box-shadow:none;margin-bottom:0;font-weight:700;letter-spacing:-.005em;text-transform:none;filter:none;
+ transition:background-color .15s,border-color .15s,color .15s
+}
+.cta:not(.link):enabled:hover,a.cta:not(.link):hover,.login:hover{background:var(--btn-h);transform:none;filter:none}
+.cta:not(.link):active,.login:active{transform:translateY(1px);box-shadow:none}
+.cta.ghost:not(.link){background:transparent;color:var(--ink);border-color:color-mix(in srgb,var(--ink) 28%,transparent)}
+.cta.ghost:not(.link):enabled:hover,a.cta.ghost:not(.link):hover{background:transparent;border-color:var(--ink);color:var(--ink)}
+.cta:disabled{background:var(--blue);opacity:.4;transform:none}
+.cta.ghost:disabled{background:transparent}
+.login{background:var(--ink);color:var(--bg);min-height:40px;font-size:14px}
+.login:hover{background:color-mix(in srgb,var(--ink) 85%,var(--blue))}
+.hero .cta{text-transform:none;font-size:16px;min-height:50px;padding:10px 22px}
+.cta.link{font-weight:700}
+:is(.cta,.login,.lang button,.theme,.chip,.pick>button):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+
+/* Карточки: тонкая рамка вместо толстой «игрушечной» */
+.sect,.tile,.fact,.steps li,.modal,.pc>div{border-width:1px;box-shadow:0 1px 2px light-dark(rgb(16 30 60 / .06),rgb(0 0 0 / .3));border-radius:16px}
+.modal{box-shadow:0 24px 60px -20px rgb(0 0 0 / .35)}
+.rcpt,.res{border-radius:16px}
+.pick>button,body input[type=text],body textarea,.chip,.menu,.modal input:not([type=checkbox]){border-width:1px;border-radius:var(--btn-r)}
+.chip{font-weight:600}.chip[aria-pressed=true]{font-weight:700;border-color:var(--blue)}
+.field>span{font-weight:700}
+
+/* Новое: порог зарплаты */
+.need{margin:16px 0 0;padding:14px 16px;border-left:3px solid var(--blue);background:var(--alt);border-radius:0 10px 10px 0;font-size:15px;line-height:1.5}
+.need b{display:block;font-size:13px;color:var(--mute);font-weight:700;margin-bottom:3px}
+
+/* Новое: мои расчёты */
+.saved{margin-top:26px;border-top:1px solid var(--line);padding-top:18px}
+.saved h3{font-size:17px;margin-bottom:10px}
+.saved ul{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.saved li{display:flex;gap:6px}
+.saved .svOpen{flex:1;display:flex;justify-content:space-between;align-items:center;gap:12px;text-align:left;min-height:52px;padding:8px 14px;
+ border:1px solid var(--line);border-radius:var(--btn-r);background:var(--card);cursor:pointer;color:var(--ink)}
+.saved .svOpen:hover{border-color:var(--blue)}
+.saved .svOpen small{display:block;color:var(--mute);font-size:13px}
+.saved .svOpen b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.saved .svDel{width:44px;border:1px solid var(--line);border-radius:var(--btn-r);background:none;color:var(--mute);font-size:20px;cursor:pointer}
+.saved .svDel:hover{color:var(--ink);border-color:var(--ink)}
+.saved .note{margin:10px 0 0;font-size:13px}
+.res .acts2{flex-wrap:wrap}
+@media(max-width:760px){.page :is(h1,h2){overflow-wrap:break-word;hyphens:auto}.page:not(.land) h1{font-size:clamp(26px,8.4vw,36px)}}
+
+/* Плавность: одинаковые мягкие кривые, анимация только transform/opacity */
+.careerItem{will-change:transform}
+.cta:not(.link),.login{transition:background-color .2s cubic-bezier(.2,.8,.2,1),border-color .2s cubic-bezier(.2,.8,.2,1),color .2s,transform .2s cubic-bezier(.2,.8,.2,1)}
+.page.in{animation-duration:.45s}
+.tabs a[aria-current=page]::after{animation:tabLine .35s cubic-bezier(.2,.8,.2,1) both;transform-origin:center}
+@keyframes tabLine{from{transform:scaleX(0);opacity:0}}
+.saved .svOpen,.saved .svDel{transition:border-color .2s,color .2s}
+.need{animation:fadeUp .45s cubic-bezier(.2,.8,.2,1) both}

@@ -1,0 +1,10 @@
+# Cloudflare Worker: ИИ-пояснение расчёта Тамыра через Gemini API
+name = "tamyr-ai"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[vars]
+# Домены сайта, с которых разрешены запросы (через запятую). Добавьте свой адрес Vercel/Pages.
+ALLOWED_ORIGINS = "https://tamyr-gentle-mates.vercel.app,http://localhost:8000,http://127.0.0.1:8000"
+
+# Ключ Gemini НЕ пишем сюда. Он задаётся секретом:  npx wrangler secret put GEMINI_API_KEY

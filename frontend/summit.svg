@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 252" fill="none" aria-hidden="true" class="summit">
+<style>
+.wv{transform-origin:182px 112px;animation:wv 3.2s cubic-bezier(.45,0,.55,1) infinite}
+.fg{transform-origin:309px 40px;animation:fg 3.6s cubic-bezier(.45,0,.55,1) infinite}
+.bd{transform-origin:226px 172px;animation:bd 3.6s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes wv{0%,40%,100%{transform:rotate(0)}55%{transform:rotate(-13deg)}70%{transform:rotate(-2deg)}85%{transform:rotate(-11deg)}}
+@keyframes fg{0%,100%{transform:skewY(0) scaleX(1)}50%{transform:skewY(-4deg) scaleX(.96)}}
+@keyframes bd{0%,100%{transform:translateY(0)}50%{transform:translateY(-1.5px) scaleY(1.008)}}
+@media (prefers-reduced-motion:reduce){.wv,.fg,.bd{animation:none}}
+</style>
+<defs>
+  <linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#9fc0ea"/><stop offset="1" stop-color="#cfe0f5"/></linearGradient>
+  <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#2f4b86"/><stop offset=".55" stop-color="#1b2a52"/><stop offset="1" stop-color="#121d3b"/></linearGradient>
+  <linearGradient id="bl" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#fff"/><stop offset="1" stop-color="#dce8f7"/></linearGradient>
+  <linearGradient id="sc" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#5a9bff"/><stop offset="1" stop-color="#2463d6"/></linearGradient>
+  <linearGradient id="fl" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a9bff"/><stop offset="1" stop-color="#2a6be0"/></linearGradient>
+</defs>
+<!-- дальние горы и облака -->
+<path d="M0 252 70 176q14-16 28 0l40 44 46-62q14-18 28 0l92 94z" fill="url(#sk)" opacity=".55"/>
+<path d="M268 252 352 150q14-16 28 0l80 102z" fill="url(#sk)" opacity=".7"/>
+<path d="M34 112q-3-15 14-16 10-30 40-12 8 5 9 13 21-2 22 15z" fill="#e3eefc"/>
+<path d="M352 86q1-12 14-11 10-24 31-6l4 8q14-2 15 9z" fill="#e3eefc"/>
+<!-- вершина -->
+<path d="M84 252 172 176q14-12 30-12h46q16 0 30 12l92 76z" fill="#b7cbe0"/>
+<path d="M84 252 172 176q14-12 30-12h18l-34 88z" fill="#c8d8ea"/>
+<path d="M138 210 172 176q14-12 30-12h46q16 0 30 12l38 32q-18 6-30-4-16-12-30 4-14 12-34-2-18-10-34 2-14 10-30-6-8-8-20 0z" fill="#fff"/>
+<ellipse cx="226" cy="171" rx="58" ry="8" fill="#a9c2dd" opacity=".6"/>
+<!-- флаг -->
+<path d="M306 22v152" stroke="#8aa3bf" stroke-width="5" stroke-linecap="round"/>
+<circle cx="306" cy="20" r="6" fill="#ffc94a"/>
+<g class="fg"><path d="M309 28q28-12 64 4-8 12-2 26-34-14-62-2z" fill="url(#fl)"/>
+<path d="M309 28q28-12 64 4l-2 4q-32-14-62-2z" fill="#fff" opacity=".25"/>
+<g stroke="#fff" stroke-width="3.4" stroke-linecap="round" fill="none"><path d="M328 34h20m-10 0v9m0 0q0 5-6 9m6-9q0 5 6 9m-6-9v12"/></g></g>
+<!-- лапы -->
+<path d="M196 166q-14 2-14 8t14 3q8 3 14-1t-2-10z" fill="#ffa21f"/>
+<path d="M256 166q14 2 14 8t-14 3q-8 3-14-1t2-10z" fill="#ffa21f"/>
+<g class="bd">
+<!-- правое крыло держит флаг -->
+<path d="M270 104q22 10 34 34 4 10-4 12-6 1-10-6-10-16-26-26z" fill="#1b2a52"/>
+<ellipse cx="303" cy="142" rx="6" ry="8" fill="#1b2a52"/>
+<!-- тело -->
+<path d="M226 34c46 0 62 50 60 96-2 34-26 42-60 42s-58-8-60-42c-2-46 14-96 60-96z" fill="url(#bd)"/>
+<path d="M200 46q-24 22-26 70" stroke="#4b6db0" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+<!-- живот -->
+<path d="M226 96c26 0 40 22 38 46-2 20-16 26-38 26s-36-6-38-26c-2-24 12-46 38-46z" fill="url(#bl)"/>
+<!-- маска лица -->
+<path d="M226 66c-12-20-46-16-42 14 2 18 20 24 42 20 22 4 40-2 42-20 4-30-30-34-42-14z" fill="#fff"/>
+<!-- хохолок -->
+<path d="M218 38q-2-16 10-22-2 9 4 14 6-8 14-6-8 5-8 14z" fill="#1b2a52"/>
+<!-- глаза -->
+<ellipse cx="207" cy="78" rx="9" ry="11" fill="#121d3b"/>
+<ellipse cx="245" cy="78" rx="9" ry="11" fill="#121d3b"/>
+<circle cx="210.5" cy="73.5" r="3.6" fill="#fff"/><circle cx="248.5" cy="73.5" r="3.6" fill="#fff"/>
+<circle cx="204" cy="83" r="1.6" fill="#fff" opacity=".8"/><circle cx="242" cy="83" r="1.6" fill="#fff" opacity=".8"/>
+<path d="M196 62q7-6 15-3M256 62q-7-6-15-3" stroke="#121d3b" stroke-width="3" stroke-linecap="round"/>
+<!-- щёки и клюв -->
+<ellipse cx="193" cy="92" rx="7" ry="4.5" fill="#ff9fb0" opacity=".7"/>
+<ellipse cx="259" cy="92" rx="7" ry="4.5" fill="#ff9fb0" opacity=".7"/>
+<path d="M214 89q12-9 24 0-12 12-24 0z" fill="#ffa21f"/>
+<path d="M216 91q10 4 20 0-10 8-20 0z" fill="#e07d0a"/>
+<!-- шарф -->
+<path d="M182 104q44 22 88 0l3 13q-47 25-94 0z" fill="url(#sc)"/>
+<path d="M246 118l12 36q2 6-4 7l-10 2-8-40z" fill="#2463d6"/>
+<path d="M190 112l6-6m8 12 6-6m8 8 6-6m8 6 6-6m8 2 6-6m8 0 4-5" stroke="#fff" stroke-width="2.6" stroke-linecap="round" opacity=".85"/>
+<path d="M244 156h14m-15-6h14" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
+<g class="wv"><path d="M180 112q-26-18-38-48-4-12 6-14 8-1 12 10 10 24 30 38z" fill="#1b2a52"/>
+<path d="M146 54q-6-4-12-2m10-6q-4-6-10-6" stroke="#5a9bff" stroke-width="3" stroke-linecap="round"/></g>
+</g>
+<!-- искры -->
+<g stroke="#3d83ed" stroke-width="4" stroke-linecap="round"><path d="M122 18v16m-8-8h16M402 112v14m-7-7h14"/></g>
+<circle cx="96" cy="58" r="3.5" fill="#ffc94a"/><circle cx="424" cy="46" r="3" fill="#ffc94a"/>
+</svg>
