@@ -9,7 +9,7 @@
 .ai-box{position:fixed;right:20px;bottom:20px;z-index:41;width:min(400px,calc(100vw - 40px));height:min(600px,calc(100dvh - 110px));
  display:flex;flex-direction:column;background:var(--card);color:var(--ink);border:1px solid var(--line);border-radius:16px;
  box-shadow:0 30px 80px -24px rgb(0 0 0 / .45);overflow:hidden;animation:aiIn .28s cubic-bezier(.2,.8,.2,1) both}
-.ai-box[hidden]{display:none}
+.ai-box[hidden],.ai-fab[hidden]{display:none}
 @keyframes aiIn{from{opacity:0;transform:translateY(12px) scale(.98)}}
 .ai-hd{display:flex;align-items:center;gap:6px;padding:14px 12px 12px 18px;border-bottom:1px solid var(--line)}
 .ai-hd>div{flex:1;min-width:0}
@@ -33,6 +33,18 @@
 .ai-inline[hidden]{display:none}
 .ai-note{margin:0;padding:0 16px 12px;font-size:12px;color:var(--mute)}
 :is(.ai-fab,.ai-x):focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+/* Отчёт Gemini в результате расчёта */
+.ai-rep{margin-top:18px;background:var(--bg)}
+.ai-rep h3{margin:0 0 4px;font-size:18px;letter-spacing:-.02em}
+.ai-rep-lead{margin-top:0}
+.ai-rep-out{display:grid;gap:10px;margin:12px 0}
+.ai-rep-out:empty{display:none}
+.ai-rep-b{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.ai-rep-b b{display:block;font-size:13px;color:var(--blue);margin-bottom:4px}
+.ai-rep-b p{margin:0;line-height:1.5}
+.ai-rep-st:empty{display:none}
+.ai-rep-stale{margin:0;color:light-dark(#a3361a,#ffb39b)}
+.ai-rep[hidden]{display:none}
 @media(max-width:520px){
  .ai-fab{right:12px;bottom:12px;padding:0 14px}
  .ai-box{inset:auto 0 0 0;width:100%;height:min(86dvh,640px);border-radius:16px 16px 0 0;border-bottom:0}
