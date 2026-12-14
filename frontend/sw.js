@@ -1,5 +1,5 @@
 // Кэш для работы при слабом интернете: сначала сеть, при ошибке — сохранённая копия
-const C='tamyr-v24';
+const C='tamyr-v25';
 self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>c.addAll(['./','index.html','calc.js','app.js','orbit.js','assistant.js','manifest.json','icon.svg'])));self.skipWaiting()});
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||new URL(e.request.url).origin!==location.origin)return;
