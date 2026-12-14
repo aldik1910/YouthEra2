@@ -1,7 +1,7 @@
 {
 /* ================= ТЕКСТЫ (казахский проверить носителю) ================= */
 const T={
-ru:{banner:'Демо-версия. Данные — БНС и Krisha.kz за 2026 год; зарплата по сфере — расчётная оценка.',soon:'Скоро',
+ru:{fHomeFixed:'Тамыр сделан для Актобе',banner:'Демо-версия. Данные — БНС и Krisha.kz за 2026 год; зарплата по сфере — расчётная оценка.',soon:'Скоро',
 tabs:{home:'Главная',compare:'Расчёт',city:'Город',problem:'Проблема',people:'Люди',trials:'Пробы',survey:'Замер',data:'Данные',about:'О проекте'},
 
 prTitle:'Проблема в цифрах.',prLead:'У каждой цифры есть источник, дата и география. Цифры по своему городу смотри во вкладке «Город».',
@@ -38,7 +38,7 @@ accEmpty:'Обращений пока нет — их можно подгото�
 ctTitle:'Твой город: плюсы, минусы и где работать',ctLead:'Выбери город и сферу. Плюсы и минусы считаем только по данным с источниками, а на карте — организации твоей сферы.',
 ctCity:'Город',ctPlus:'Плюсы',ctMinus:'Минусы',ctNone:'По нашим данным здесь ничего заметного.',ctPick:'Выбери город — покажем плюсы и минусы.',
 vNeg:(h,n,lh,ln,jr)=>{const w=jr?'Зарплаты начинающего':'Зарплаты',p=[];if(lh<0)p.push(`в городе ${h} — на ${-lh} тыс. ₸`);if(ln<0)p.push(`в городе ${n} — на ${-ln} тыс. ₸`);return `${w} не хватает: ${p.join(', ')} в месяц. Понадобится жильё у родителей, общежитие или подработка.`},
-ctPcNote:'Сравниваем со средним по РК и с Астаной. Данные: БНС (зарплаты, прожиточный минимум, III кв. 2026), Krisha.kz (медиана аренды на 25.11.2026). Климат, экология, досуг — то, чего нет в официальной статистике, лучше спросить у человека из своего города.',
+ctPcNote:'Сравниваем с Астаной. Данные: БНС (зарплаты, прожиточный минимум, III кв. 2026), Krisha.kz (медиана аренды на 25.11.2026). Климат, экология, досуг — то, чего нет в официальной статистике, лучше спросить у человека из своего города.',
 ctOrgT:(s,c)=>s?`${s} в городе ${c}: на карте`:`Организации в городе ${c}`,ctOrgT0:'Организации на карте',
 ctOrgSub:'Данные OpenStreetMap — открытой карты, которую заполняют люди. Ищем в радиусе 11 км от центра (в Астане и Алматы — 16 км). Список неполный: проверяй организацию в 2GIS перед тем, как писать или идти.',
 ct2gis:'Открыть все в 2GIS',ctDate:d=>`Выгрузка OpenStreetMap от ${d}.`,ctLoad:'Загружаем организации…',ctFound:n=>`Найдено на карте: ${n}.`,ctZero:'В открытых данных пока нет организаций этой сферы в городе. Посмотри в 2GIS.',ctErr:'Не удалось загрузить карту. Проверь интернет или открой 2GIS.',ctPickS:'Выбери сферу, чтобы увидеть организации.',
@@ -72,8 +72,8 @@ srcs:[['БНС','Зарплаты по регионам и отраслям, п�
 endT:'Посчитай для своего города',endGo:'Перейти к расчёту',
 cmpTitle:'Сколько у тебя будет оставаться в месяц',cmpLead:'Дома и в городе, куда думаешь уехать. После аренды и прожиточного минимума, по данным БНС и Krisha.kz за 2026 год. Уехать тоже нормальный выбор.',askBtn:'Подготовить обращение в организацию',howT:'Как посчитано',cityBtn:'Плюсы, минусы и карта города',lgRent:'Аренда',lgLife:'Прожиточный минимум',lgLeft:'Остаётся',fSum:v=>`из зарплаты ${v} тыс. ₸`,
 fHome:'Родной город',search:'Найти город',nothing:'Ничего не найдено',fNow:'Куда думаешь уехать',fSpec:'Сфера',fParents:'Дома могу жить у родителей',perMonth:'тыс. ₸ в месяц',
-cmpNote:'Источники: БНС (зарплаты и прожиточный минимум, III кв. 2026), Krisha.kz (медиана аренды на 25.11.2026). Зарплата по сфере = средняя по отрасли в РК × уровень зарплат региона. «Начинающий» = средняя × 0,72 (медиана 332 259 ₸ / средняя 463 834 ₸ по РК). «На руки» = минус ОПВ 10%, ВОСМС 2% и ИПН 10% после вычета 30 МРП (129 750 ₸), по правилам 2026 года. Для райцентров берём данные области.',
-rSal:'Зарплата в сфере (оценка)',rReg:'Средняя зарплата региона',rRent:'Аренда 1-комн. (медиана)',rLife:'Прожиточный минимум',rArea:'Данные по',k:'тыс. ₸',
+cmpNote:'Источники: БНС (зарплаты и прожиточный минимум, III кв. 2026), Krisha.kz (медиана аренды на 25.11.2026). Зарплата по сфере — средняя по отрасли в этом регионе из бюллетеней БНС за III кв. 2026 (stat.gov.kz, 09.12.2026). Если в регионе в отрасли меньше 300 работников, данных мало — тогда берём оценку: средняя по отрасли в РК × уровень зарплат региона, и ставим «*». «Начинающий» = средняя × 0,72 (медиана 332 259 ₸ / средняя 463 834 ₸ по РК). «На руки» = минус ОПВ 10%, ВОСМС 2% и ИПН 10% после вычета 30 МРП (129 750 ₸), по правилам 2026 года. Для райцентров берём данные области.',
+rSal:'Зарплата в сфере',rReg:'Средняя зарплата региона',rRent:'Аренда 1-комн. (медиана)',rLife:'Прожиточный минимум',rArea:'Данные по',k:'тыс. ₸',
 vMore:(h,n,d)=>`Зарплата в городе ${h} может быть ниже, но после жилья и расходов там остаётся на ${d} тыс. ₸ больше, чем в городе ${n}.`,
 vLess:(h,n,d)=>`В городе ${n} остаётся на ${d} тыс. ₸ в месяц больше — это честный плюс. Но деньги — не всё: поговори с тем, кто работает в твоей сфере дома.`,
 vEq:(h,n)=>`По деньгам ${h} и ${n} почти равны. Решают люди, рост и то, где тебе лучше.`,
@@ -93,7 +93,7 @@ qs:[['Сколько организаций своей сферы в Актоб�
 svSend:'Сохранить ответ',svErr:'Ответь на все вопросы.',svOk:'Спасибо, ответ сохранён.',
 mtTitle:'Метрика проекта',mtText:'Сколько школьников могут назвать две организации своей сферы в Актобе и знают, как обратиться хотя бы в одну. Ниже — «успешных / всего» по ответам с этого устройства.',
 stBefore:'до сервиса',stAfter:'после сервиса',stN:'ответов',svSaved:'Ответы анонимно сохраняются в общей базе проекта. Цифры здесь — по ответам с этого устройства.',svLocal:'Ответы сохраняются только в этом браузере, без имени. Перед тестом с новым участником проверь, что ответы прошлого не смешались.',
-dtTitle:'Данные и приватность.',dtLead:'Собираем минимум. Первая польза — без регистрации.',dtYes:'Что собираем',dtNo:'Что не собираем никогда',
+dtTitle:'Данные.',dtLead:'Откуда берутся цифры в Тамыре.',dtYes:'Что собираем',dtNo:'Что не собираем никогда',
 yes:['Выбранные города и сферу — только для расчёта, не сохраняем','Текст обращения в организацию — готовится на твоём устройстве, мы его не получаем','Анонимные ответы замера без привязки к человеку','Имя и e-mail — только если сам создашь аккаунт (необязательно)'],
 no:['Фамилию','Номер телефона','Геолокацию','Школу и данные электронного дневника'],
 dtSrc:'Источники данных',src:[['Источник','Что берём','Дата'],['БНС, stat.gov.kz','Средняя зарплата по регионам и отраслям','III кв. 2026, опубл. 09.12.2026'],['БНС, через NUR.KZ','Прожиточный минимум по регионам','III кв. 2026'],['Krisha.kz, через Finratings.kz','Медиана аренды 1-комн. по 20 городам','25.11.2026'],['enbek.kz','Вакансии по городам (ручной срез)','Подключим'],['Интервью и замер','Собственные данные команды','В работе']],
@@ -101,7 +101,7 @@ abTitle:'О проекте.',abLead:'Сделано за 72 часа на YOUTHE
 ab:[['Проблема','57,4% одиннадцатиклассников не планируют возвращаться в родной регион. Главная причина — не видят, куда расти дома.'],['Для кого','Школьники 16–17 лет, сейчас — в Актобе, которые выбирают, куда поступать и где потом работать.'],['Метрика','Школьник может назвать две организации своей сферы в Актобе и знает, как обратиться хотя бы в одну. Меряем во вкладке «Замер» до и после.'],['Команда','Роли и вклад каждого — в README.'],['Использование ИИ','Код интерфейса написан с помощью Claude. Подробно — в README.'],['Код','<a href="https://github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates" target="_blank" rel="noopener">github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates</a>']],
 foot:'Тамыр · демо для YOUTHERA Hackathon 2026'},
 
-kk:{banner:'Демо-нұсқа. Деректер — ҰСБ және Krisha.kz, 2026 жыл; сала бойынша жалақы — есептік бағалау.',soon:'Жақында',
+kk:{fHomeFixed:'Тамыр Ақтөбе үшін жасалған',banner:'Демо-нұсқа. Деректер — ҰСБ және Krisha.kz, 2026 жыл; сала бойынша жалақы — есептік бағалау.',soon:'Жақында',
 tabs:{home:'Басты бет',compare:'Есептеу',city:'Қала',problem:'Мәселе',people:'Адамдар',trials:'Сынама',survey:'Өлшем',data:'Деректер',about:'Жоба туралы'},
 
 prTitle:'Мәселе сандармен.',prLead:'Әр санның дереккөзі, күні және географиясы бар. Өз қалаңның цифрларын «Қала» бөлімінен қара.',
@@ -138,7 +138,7 @@ accEmpty:'Әзірге хат жоқ — оларды «Адамдар» бөл�
 ctTitle:'Сенің қалаң: артықшылықтары, кемшіліктері және қайда жұмыс істеуге болады',ctLead:'Қала мен саланы таңда. Артықшылықтар мен кемшіліктерді тек дереккөзі бар деректер бойынша есептейміз, ал картада — сенің салаңдағы ұйымдар.',
 ctCity:'Қала',ctPlus:'Артықшылықтары',ctMinus:'Кемшіліктері',ctNone:'Біздің деректер бойынша мұнда байқалатын ештеңе жоқ.',ctPick:'Қаланы таңда — артықшылықтары мен кемшіліктерін көрсетеміз.',
 vNeg:(h,n,lh,ln,jr)=>{const w=jr?'Жаңа бастаған маманның жалақысы':'Жалақы',p=[];if(lh<0)p.push(`${h} қаласында — ${-lh} мың ₸`);if(ln<0)p.push(`${n} қаласында — ${-ln} мың ₸`);return `${w} жетпейді: айына ${p.join(', ')}. Ата-анаңның үйі, жатақхана немесе қосымша жұмыс керек болады.`},
-ctPcNote:'ҚР орташасымен және Астанамен салыстырамыз. Деректер: ҰСБ (жалақы, ең төменгі күнкөріс, 2026 ж. III тоқсан), Krisha.kz (25.11.2026 жалдау медианасы). Климат, экология, демалыс — ресми статистикада жоқ нәрселерді өз қалаңдағы адамнан сұраған дұрыс.',
+ctPcNote:'Астанамен салыстырамыз. Деректер: ҰСБ (жалақы, ең төменгі күнкөріс, 2026 ж. III тоқсан), Krisha.kz (25.11.2026 жалдау медианасы). Климат, экология, демалыс — ресми статистикада жоқ нәрселерді өз қалаңдағы адамнан сұраған дұрыс.',
 ctOrgT:(s,c)=>s?`${c}: «${s}» саласы картада`:`${c}: ұйымдар`,ctOrgT0:'Картадағы ұйымдар',
 ctOrgSub:'OpenStreetMap деректері — адамдар толтыратын ашық карта. Орталықтан 11 км радиуста іздейміз (Астана мен Алматыда — 16 км). Тізім толық емес: жазбас немесе бармас бұрын ұйымды 2GIS-тен тексер.',
 ct2gis:'Барлығын 2GIS-те ашу',ctDate:d=>`OpenStreetMap деректері, ${d}.`,ctLoad:'Ұйымдарды жүктеп жатырмыз…',ctFound:n=>`Картада табылды: ${n}.`,ctZero:'Ашық деректерде бұл қалада бұл саланың ұйымдары әзірге жоқ. 2GIS-тен қара.',ctErr:'Картаны жүктеу мүмкін болмады. Интернетті тексер немесе 2GIS-ті аш.',ctPickS:'Ұйымдарды көру үшін саланы таңда.',
@@ -172,8 +172,8 @@ srcs:[['ҰСБ','Өңірлер мен салалар бойынша жалақ�
 endT:'Өз қалаң үшін есептеп көр',endGo:'Есептеуге өту',
 cmpTitle:'Айына саған қанша қалады',cmpLead:'Үйде және кетуді ойлаған қалаңда. Жалдау мен ең төменгі күнкөріс деңгейінен кейін, ҰСБ және Krisha.kz 2026 жылғы деректері бойынша. Кету де қалыпты таңдау.',askBtn:'Ұйымға хат дайындау',howT:'Қалай есептелді',cityBtn:'Қаланың артықшылықтары мен картасы',lgRent:'Жалдау',lgLife:'Ең төменгі күнкөріс',lgLeft:'Қалатыны',fSum:v=>`${v} мың ₸ жалақыдан`,
 fHome:'Туған қала',search:'Қаланы табу',nothing:'Ештеңе табылмады',fNow:'Қайда кетуді ойлайсың',fSpec:'Сала',fParents:'Үйде ата-анаммен тұра аламын',perMonth:'мың ₸ айына',
-cmpNote:'Дереккөздер: ҰСБ (жалақы және ең төменгі күнкөріс деңгейі, 2026 ж. III тоқсан), Krisha.kz (25.11.2026 жалдау медианасы). Сала бойынша жалақы = ҚР-дағы саланың орташа жалақысы × өңірдің жалақы деңгейі. «Жаңа бастаған» = орташа × 0,72 (ҚР бойынша медиана 332 259 ₸ / орташа 463 834 ₸). «Қолға» = МЗЖ 10%, МӘМС 2% және 30 АЕК (129 750 ₸) шегерімінен кейінгі ЖТС 10%, 2026 жылғы ережелер бойынша. Аудан орталықтары үшін облыс деректері алынады.',
-rSal:'Саладағы жалақы (бағалау)',rReg:'Өңірдің орташа жалақысы',rRent:'1 бөлмелі жалдау (медиана)',rLife:'Ең төменгі күнкөріс деңгейі',rArea:'Деректер бойынша',k:'мың ₸',
+cmpNote:'Дереккөздер: ҰСБ (жалақы және ең төменгі күнкөріс деңгейі, 2026 ж. III тоқсан), Krisha.kz (25.11.2026 жалдау медианасы). Сала бойынша жалақы — ҰСБ бюллетеньдеріндегі осы өңірдегі саланың орташа жалақысы, 2026 ж. III тоқсан (stat.gov.kz, 09.12.2026). Өңірде салада 300-ден аз қызметкер болса, деректер аз — онда бағалауды аламыз: ҚР-дағы саланың орташасы × өңірдің жалақы деңгейі, және «*» қоямыз. «Жаңа бастаған» = орташа × 0,72 (ҚР бойынша медиана 332 259 ₸ / орташа 463 834 ₸). «Қолға» = МЗЖ 10%, МӘМС 2% және 30 АЕК (129 750 ₸) шегерімінен кейінгі ЖТС 10%, 2026 жылғы ережелер бойынша. Аудан орталықтары үшін облыс деректері алынады.',
+rSal:'Саладағы жалақы',rReg:'Өңірдің орташа жалақысы',rRent:'1 бөлмелі жалдау (медиана)',rLife:'Ең төменгі күнкөріс деңгейі',rArea:'Деректер бойынша',k:'мың ₸',
 vMore:(h,n,d)=>`${h} қаласында жалақы төмен болуы мүмкін, бірақ тұрғын үй мен шығындардан кейін ${n} қаласынан ${d} мың ₸ артық қалады.`,
 vLess:(h,n,d)=>`${n} қаласында айына ${d} мың ₸ артық қалады — бұл шынайы артықшылық. Бірақ ақша — бәрі емес: үйде өз салаңда жұмыс істейтін адаммен сөйлес.`,
 vEq:(h,n)=>`Ақша жағынан ${h} мен ${n} шамалас. Шешімді адамдар, өсу және қай жерде жақсы екені анықтайды.`,
@@ -193,7 +193,7 @@ qs:[['Ақтөбеде өз салаңдағы қанша ұйымды атай 
 svSend:'Жауапты сақтау',svErr:'Барлық сұраққа жауап бер.',svOk:'Рахмет, жауап сақталды.',
 mtTitle:'Жоба метрикасы',mtText:'Ақтөбеде өз салаңдағы екі ұйымды атап, кем дегенде біреуіне қалай хабарласуды білетін оқушылар саны. Төменде — осы құрылғыдағы жауаптар бойынша «сәтті / барлығы».',
 stBefore:'сервиске дейін',stAfter:'сервистен кейін',stN:'жауап',svSaved:'Жауаптар жобаның ортақ базасында анонимді сақталады. Мұндағы сандар — осы құрылғыдағы жауаптар бойынша.',svLocal:'Жауаптар атысыз, тек осы браузерде сақталады. Жаңа қатысушымен тест алдында алдыңғы жауаптар араласпағанын тексер.',
-dtTitle:'Деректер және құпиялылық.',dtLead:'Ең аз мөлшерде жинаймыз. Алғашқы пайда — тіркеусіз.',dtYes:'Не жинаймыз',dtNo:'Ешқашан жинамаймыз',
+dtTitle:'Деректер.',dtLead:'Тамырдағы сандар қайдан алынады.',dtYes:'Не жинаймыз',dtNo:'Ешқашан жинамаймыз',
 yes:['Таңдалған қалалар мен сала — тек есептеу үшін, сақталмайды','Ұйымға хаттың мәтіні — сенің құрылғыңда дайындалады, біз оны алмаймыз','Адамға байланбаған анонимді өлшем жауаптары','Аты мен e-mail — тек өзің аккаунт ашсаң (міндетті емес)'],
 no:['Тегі','Телефон нөмірі','Геолокация','Мектеп және электрондық күнделік деректері'],
 dtSrc:'Деректер көздері',src:[['Көзі','Не аламыз','Күні'],['ҰСБ, stat.gov.kz','Өңірлер мен салалар бойынша орташа жалақы','2026 ж. III тоқсан, 09.12.2026'],['ҰСБ, NUR.KZ арқылы','Өңірлер бойынша ең төменгі күнкөріс деңгейі','2026 ж. III тоқсан'],['Krisha.kz, Finratings.kz арқылы','20 қала бойынша 1 бөлмелі жалдау медианасы','25.11.2026'],['enbek.kz','Қалалар бойынша бос орындар (қолмен)','Қосамыз'],['Сұхбаттар мен өлшем','Команданың өз деректері','Жұмыста']],
@@ -210,7 +210,8 @@ const GEO={oral:[51.2333,51.3667],aktobe:[50.2839,57.167],atyrau:[47.1068,51.903
 /* Данные и формулы расчёта — в calc.js */
 
 let lang='ru',topic=null,when=null,ans=[null,null];
-const st={home:null,now:null,spec:null}; // ничего не выбрано заранее: пользователь сам выбирает свои города
+const HOME='aktobe'; // родной город закреплён: Тамыр сделан для школьников Актобе
+const st={home:HOME,now:null,spec:null};
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][k];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -226,10 +227,9 @@ function count(el,to){
 }
 
 /* ---------- Маршрутизация по вкладкам (#hash) ---------- */
-const PAGES=['home','compare','city','people','problem','trials','survey','data','about','account'];
+const PAGES=['home','compare','city','problem','data','about'];
 function route(){
   let p=PAGES.includes(location.hash.slice(1))?location.hash.slice(1):'home';
-  if(p==='account'){if(!session){p='home';setTimeout(()=>openAuth('login'))}else renderAccount()}
   PAGES.forEach(x=>{const el=$('p-'+x);el.classList.toggle('hidden',x!==p);if(x===p&&route.last&&route.last!==p)replay(el,'in')});route.last=p;
   if(p==='city'){if(route.fromCalc&&st.home){cs.city=st.home;cs.spec=st.spec||cs.spec;route.fromCalc=0;P.cCity.draw();P.cSpec.draw();cityPC()}
     if(!cs.city&&st.home){cs.city=st.home;if(!cs.spec)cs.spec=st.spec;P.cCity.draw();P.cSpec.draw();cityPC()}cityOrgs()}
@@ -278,7 +278,10 @@ const CONTACTS={};
 const P={};
 
 const cName=k=>CITIES[k][lang==='kk'?1:0], sName=k=>SPECS[k][lang==='kk'?1:0];
-const homeKeys=HOME_KEYS;
+/* Поле «Родной город» без выбора: всегда HOME. Тот же вид, что у выбранного пункта списка */
+function fixedCity(id){const root=$(id);root.className='pick fixed';
+  const draw=()=>{root.innerHTML=`<button type="button" disabled><span class="ic">${esc(cName(HOME)[0])}</span><span class="v"><b>${esc(cName(HOME))}</b><small>${esc(t('fHomeFixed'))}</small></span></button>`};
+  draw();return{draw,close(){}}}
 
 function renderCompare(){
   const ready=!!(pairOk(st.home,st.now)&&st.spec);
@@ -286,11 +289,11 @@ function renderCompare(){
   if(!ready){ // пока не выбраны оба города и сфера — подсказка вместо цифр
     $('lHome').textContent=st.home?cName(st.home):t('fHome');$('lNow').textContent=st.now?cName(st.now):t('fNow');
     ['nHome','nNow'].forEach(k=>{$(k).textContent='—';$(k).dataset.v=0});
-    $('res').classList.add('is-empty');$('askBtn').classList.add('hidden');$('cityBtn').classList.add('hidden');
+    $('res').classList.add('is-empty');$('cityBtn').classList.add('hidden');
     ['fHome','fNow'].forEach(k=>$(k).querySelectorAll('i').forEach(i=>i.style.width='0'));['sHome','sNow'].forEach(k=>$(k).textContent='');
     $('verdict').textContent=t('vPick');$('rows').innerHTML='';$('shareBox').classList.add('hidden');$('need').classList.add('hidden');renderSaved();return}
   if($('res').classList.contains('is-empty'))replay($('res'),'landed');
-  $('res').classList.remove('is-empty');$('askBtn').classList.remove('hidden');$('cityBtn').classList.remove('hidden');
+  $('res').classList.remove('is-empty');$('cityBtn').classList.remove('hidden');
   const h=city(st.home),n=city(st.now),R=compare(calcState());
   const hs=R.hs,ns=R.ns,hr=R.hr,lh=R.lhK,ln=R.lnK,d=R.diffK;
   const H=cName(st.home),N=cName(st.now),reg=c=>lang==='kk'?c.regKk:c.regRu;
@@ -311,58 +314,30 @@ function renderCompare(){
   renderSaved();
   const r=(a,b,c)=>`<div class="row"><span class="h">${a}</span><b>${b}</b><b>${c}</b></div>`;
   $('rows').innerHTML=`<div class="row head"><span></span><b>${esc(H)}</b><b>${esc(N)}</b></div>`+
-    r(t('rSal'),th(hs),th(ns))+r(t('lgLeft'),lh,ln)+r(t('rReg'),th(h.wage),th(n.wage))+r(t('rRent'),th(hr),th(n.rent))+r(t('rLife'),th(h.pm),th(n.pm))+
+    r(t('rSal')+(R.real?'':' *'),th(hs),th(ns))+r(t('lgLeft'),lh,ln)+r(t('rReg'),th(h.wage),th(n.wage))+r(t('rRent'),th(hr),th(n.rent))+r(t('rLife'),th(h.pm),th(n.pm))+
     `<div class="row"><span class="h">${t('rArea')}</span><span class="note">${reg(h)}</span><span class="note">${reg(n)}</span></div>`;
 }
 
-let sus=Array(10).fill(null);
-/* SUS: нечётные (n−1), чётные (5−n), сумма × 2,5 → 0–100. 68 — средний уровень */
-const susScore=a=>a.reduce((s,v,i)=>s+(i%2===0?v-1:5-v),0)*2.5;
-function renderSus(){
-  $('susQs').innerHTML=t('susQ').map((q,i)=>`<div class="q"><p>${i+1}. ${q}</p><div class="chips">${[1,2,3,4,5].map(v=>`<button type="button" class="chip" data-sq="${i}" data-sv="${v}" aria-pressed="${sus[i]===v}">${v}</button>`).join('')}</div></div>`).join('');
-  const all=store.get('tamyr-sus',[]),avg=all.length?Math.round(all.reduce((s,x)=>s+x,0)/all.length*10)/10:'—',last=all.length?all[all.length-1]:'—';
-  $('susStats').innerHTML=[[last,t('susLast')],[avg,t('susAvg')],[all.length,t('stN')]].map(([n,x])=>`<div class="stat"><div class="n">${String(n).replace('.',',')}</div><div class="h">${x}</div></div>`).join('');
-}
-const SV_KEY='tamyr-survey-2'; // новый ключ: старые ответы были на другие вопросы
-function renderSurvey(){
-  renderSus();
-  $('svWhen').innerHTML=t('when').map((x,i)=>`<button type="button" class="chip" data-w="${i}" aria-pressed="${i===when}">${x}</button>`).join('');
-  $('svQs').innerHTML=t('qs').map((q,i)=>`<div class="q"><p>${q[0]}</p><div class="chips">${q[1].map((o,j)=>`<button type="button" class="chip" data-q="${i}" data-a="${j}" aria-pressed="${ans[i]===j}">${o}</button>`).join('')}</div></div>`).join('');
-  const all=store.get(SV_KEY,[]);
-  // успех = назвал 2 и больше организаций своей сферы и знает, как обратиться хотя бы в одну
-  const share=w=>{const g=all.filter(x=>x.w===w);if(!g.length)return'0 / 0';return g.filter(x=>x.a[0]===2&&x.a[1]===1).length+' / '+g.length};
-  $('svNote').textContent=t('svLocal');
-  $('svStats').innerHTML=[[share(0),t('stBefore')],[share(1),t('stAfter')],[all.length,t('stN')]].map(([n,h])=>`<div class="stat"><div class="n">${n}</div><div class="h">${h}</div></div>`).join('');
-}
-
 function renderStatic(){
-  $('tabs').innerHTML=PAGES.filter(p=>p!=='account').map(p=>`<a href="#${p}" data-p="${p}">${t('tabs')[p]}</a>`).join('');
-  $('trTiles').innerHTML=t('trTiles').map(([a,b])=>`<div class="tile"><h3>${a}</h3><p>${b}</p></div>`).join('');
+  $('tabs').innerHTML=PAGES.map(p=>`<a href="#${p}" data-p="${p}">${t('tabs')[p]}</a>`).join('');
   $('facts').innerHTML=t('facts').map(([n,x,s,u,hl])=>`<div class="fact"><div class="n${hl?' hl':''}">${n}</div><p>${x}</p><a href="${u}" target="_blank" rel="noopener">${s} ↗</a></div>`).join('');
   $('reasons').innerHTML=t('reasons').map(([a,v])=>`<div class="bar"><span>${a}</span><div class="tr"><div style="width:${v}%"></div></div><b>${String(v).replace('.',',')}%</b></div>`).join('');
-  $('abTiles').innerHTML=t('ab').map(([a,b])=>`<div class="tile"><h3>${a}</h3><p>${b}</p></div>`).join('');
   const an=t('an');$('anTbl').innerHTML=`<thead><tr>${an[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${an.slice(1).map((r,i)=>`<tr${i===an.length-2?' style="color:var(--blue);font-weight:700"':''}>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
-  $('imList').innerHTML=t('im').map(([a,b])=>`<li><b>${a}:</b> <span class="${b==='—'?'note':''}">${b}</span></li>`).join('');
-  $('dtYesL').innerHTML=t('yes').map(x=>`<li class="yes">${x}</li>`).join('');
-  $('dtNoL').innerHTML=t('no').map(x=>`<li class="no">${x}</li>`).join('');
   const s=t('src');$('dtTbl').innerHTML=`<thead><tr>${s[0].map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${s.slice(1).map(r=>`<tr>${r.map(x=>`<td>${x}</td>`).join('')}</tr>`).join('')}</tbody>`;
   if(!P.home){
-    P.home=picker('home',{items:cityItems(()=>homeKeys.filter(k=>k!==st.now)),get:()=>st.home,set:v=>{st.home=v;if(st.now===v){st.now=null;P.now.draw()}renderCompare()},search:true,ph:'phCity'});
-    P.now=picker('now',{items:cityItems(()=>Object.keys(CITIES).filter(k=>k!==st.home)),get:()=>st.now,set:v=>{st.now=v;if(st.home===v){st.home=null;P.home.draw()}renderCompare()},search:true,ph:'phCity'});
+    P.home=fixedCity('home');
+    P.now=picker('now',{items:cityItems(()=>Object.keys(CITIES).filter(k=>k!==HOME)),get:()=>st.now,set:v=>{st.now=v;renderCompare()},search:true,ph:'phCity'});
     P.spec=picker('spec',{items:specItems,get:()=>st.spec,set:v=>{st.spec=v;renderCompare()},ph:'phSpec'});
-    P.rCity=picker('rCity',{items:cityItems(Object.keys(CITIES)),get:()=>rq.city,set:v=>rq.city=v,search:true,ph:'phCity'});
-    P.rSpec=picker('rSpec',{items:specItems,get:()=>rq.spec,set:v=>rq.spec=v,ph:'phSpec'});
     P.cCity=picker('cCity',{items:cityItems(Object.keys(CITIES)),get:()=>cs.city,set:v=>{cs.city=v;cityPC();cityOrgs()},search:true,ph:'phCity'});
-    P.cSpec=picker('cSpec',{items:specItems,get:()=>cs.spec,set:v=>{cs.spec=v;cityPC();cityOrgs()},ph:'phSpec'});
+    P.cSpec=picker('cSpec',{items:()=>specItems().map(x=>({...x,sub:''})),get:()=>cs.spec,set:v=>{cs.spec=v;cityPC();cityOrgs()},ph:'phSpec'});
   }else Object.values(P).forEach(x=>{x.close();x.draw()});
-  $('topics').innerHTML=t('topics').map((x,i)=>`<button type="button" class="chip" data-t="${i}" aria-pressed="${i===topic}">${x}</button>`).join('');
 }
 
 /* Главная: пример-«чек». Считается теми же формулами, что и калькулятор: начинающий (MED_RATIO) и на руки (netPay) */
 let landShown=false;
 function renderLanding(){
   renderJobs();
-  const A='aktobe',B='astana',S='it',sal=k=>netPay(salary(S,k)*MED_RATIO);
+  const A='aktobe',B='astana',S='it',sal=k=>netPay(salary(S,k,k===A?B:A)*MED_RATIO);
   const a=city(A),b=city(B),sa=sal(A),sb=sal(B);
   const r=(cls,h,x,y)=>`<div class="rr ${cls}"><span class="h">${h}</span><b>${x}</b><b>${y}</b></div>`;
   $('rcptRows').innerHTML=r('hd','',esc(cName(A)),esc(cName(B)))+r('',t('hSal'),th(sa),th(sb))+r('minus',t('hRent'),th(a.rent),th(b.rent))+
@@ -375,14 +350,12 @@ function cityPC(){
   if(!cs.city){$('cPC').innerHTML=`<p class="note">${t('ctPick')}</p>`;return}
   const c=city(cs.city),A=city('astana'),plus=[],minus=[],keys=Object.keys(CITIES);
   const avgRent=keys.reduce((s,k)=>s+CITIES[k][6],0)/keys.length;
-  const pw=Math.round((c.wage/NAT_WAGE-1)*100);
-  if(pw>=5)plus.push(t('pWage')(th(c.wage),pw));else if(pw<=-5)minus.push(t('mWage')(th(c.wage),-pw));
   if(cs.city!=='astana'&&c.rent<A.rent)plus.push(t('pRent')(th(c.rent),Math.round((1-c.rent/A.rent)*100)));
   else if(c.rent>avgRent*1.05)minus.push(t('mRent')(th(c.rent),th(avgRent)));
   if(c.pm<NAT_PM*0.98)plus.push(t('pPm')(th(c.pm)));else if(c.pm>NAT_PM*1.02)minus.push(t('mPm')(th(c.pm)));
   const r=Math.round(c.rent/c.wage*100),ra=Math.round(A.rent/A.wage*100);
   if(cs.city!=='astana'){if(r<ra)plus.push(t('pRatio')(r));else if(r>ra)minus.push(t('mRatio')(r))}
-  if(cs.spec&&cs.city!=='astana'){const sal=k=>netPay(salary(cs.spec,k)*MED_RATIO),
+  if(cs.spec&&cs.city!=='astana'){const sal=k=>netPay(salary(cs.spec,k,k===cs.city?'astana':cs.city)*MED_RATIO),
     l=th(leftover(sal(cs.city),c.rent,c.pm)),la=th(leftover(sal('astana'),A.rent,A.pm));
     if(l<0)minus.push(t('nLeft')(-l,la));else if(l>la)plus.push(t('pLeft')(l,la));else if(l<la)minus.push(t('mLeft')(l,la))}
   const col=(h,arr,clr)=>`<div><h2><i style="background:${clr}"></i>${h}</h2>${arr.length?`<ul>${arr.map(([a,b])=>`<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join('')}</ul>`:`<p class="none">${t('ctNone')}</p>`}</div>`;
@@ -412,7 +385,6 @@ const twoGis=(q,c)=>'https://2gis.kz/search/'+encodeURIComponent(q+' '+cName(c))
 async function cityOrgs(){
   const c=cs.city,sp=cs.spec,id=++orgReq;
   $('cOrgT').textContent=c?t('ctOrgT')(sp?sName(sp):'',cName(c)):t('ctOrgT0');
-  $('c2gis').href=c?twoGis(sp?sName(sp):'',c):'https://2gis.kz/';$('c2gis').classList.toggle('hidden',!c);
   if(!c){$('cList').innerHTML='';$('cStat').textContent=t('ctPick');return}
   let L;try{L=await loadLeaflet()}catch(e){$('cStat').textContent=t('ctErr');return}
   if(id!==orgReq)return;
@@ -432,7 +404,7 @@ async function cityOrgs(){
   orgsDate=d.date;cItems=items;
   const B=[],mk=[];
   items.forEach((o,i)=>{const adr=o.adr,web=/^https?:\/\//.test(o.web)?o.web:'';
-    const html=`<b>${esc(o.nm)}</b>${esc(o.kind)}${adr?'<br>'+esc(adr):''}<br>${web?`<a href="${esc(web)}" target="_blank" rel="noopener">${t('ctSite')}</a> · `:''}<a href="${esc(twoGis(o.nm,c))}" target="_blank" rel="noopener">${t('ct2')}</a><br><button type="button" class="popAsk" data-o="${i}">${esc(t('ctAsk'))}</button>`;
+    const html=`<b>${esc(o.nm)}</b>${esc(o.kind)}${adr?'<br>'+esc(adr):''}<br>${web?`<a href="${esc(web)}" target="_blank" rel="noopener">${t('ctSite')}</a> · `:''}<a href="${esc(twoGis(o.nm,c))}" target="_blank" rel="noopener">${t('ct2')}</a>`;
     const m=L.circleMarker([o.la,o.lo],{radius:7,weight:2,color:'#fff',fillColor:'#0071e3',fillOpacity:1}).bindPopup(html).addTo(LLAYER);mk.push(m);B.push([o.la,o.lo])});
   $('cList').innerHTML=items.map((o,i)=>`<button type="button" data-i="${i}"><b>${esc(o.nm)}</b><small>${esc(o.kind)}</small></button>`).join('');
   $('cList').querySelectorAll('button').forEach(b=>b.onclick=()=>{const m=mk[+b.dataset.i];LMAP.setView(m.getLatLng(),15);m.openPopup();if(innerWidth<900)$('cMap').scrollIntoView({behavior:'smooth',block:'center'})});
@@ -444,172 +416,9 @@ function applyLang(){
   document.documentElement.lang=lang==='kk'?'kk':'ru';document.body.classList.toggle('kk',lang==='kk');
   document.querySelectorAll('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.innerHTML=v});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  const on=$('okNote');if(on.dataset.k)on.textContent=t(on.dataset.k);
-  renderLanding();renderStatic();renderCompare();renderCity();renderSurvey();renderAuthSlot();renderAccount();route();
+  renderLanding();renderStatic();renderCompare();renderCity();route();
 }
 
-/* Firebase configuration is supplied by integrate.py for local builds. */
-const FIREBASE_CONFIG=null;
-/* Вход через Telegram. Telegram подписывает данные пользователя ключом бота, а проверить подпись можно
-   только на сервере (токен бота нельзя класть на сайт). Проверку делает telegram-auth/worker.js
-   (Cloudflare Worker, бесплатно): он выдаёт Firebase custom token, сайт входит через signInWithCustomToken.
-   Пока поля пустые, кнопка Telegram скрыта. Как заполнить — telegram-auth/README.md */
-const TG_BOT_ID='';      // числа до двоеточия в токене бота, например '7123456789'
-const TG_AUTH_URL='';    // адрес воркера, например 'https://tamyr-tg.<аккаунт>.workers.dev'
-const FB_VER='10.12.2';
-let fb=null; // {auth, db, A: функции auth, F: функции firestore}
-async function initFirebase(){
-  if(!FIREBASE_CONFIG)return;
-  try{
-    const base=`https://www.gstatic.com/firebasejs/${FB_VER}/`;
-    const [{initializeApp},A,F]=await Promise.all([import(base+'firebase-app.js'),import(base+'firebase-auth.js'),import(base+'firebase-firestore.js')]);
-    const app=initializeApp(FIREBASE_CONFIG);
-    fb={auth:A.getAuth(app),db:F.getFirestore(app),A,F};
-    fb.auth.languageCode=lang==='kk'?'kk':'ru';
-    // Firebase сам помнит вход между визитами — синхронизируем интерфейс
-    A.onAuthStateChanged(fb.auth,u=>{
-      session=u?toSession(u):null;
-      store.set('tamyr-session',session);renderAuthSlot();renderAccount();
-    });
-  }catch(e){console.warn('Firebase не загрузился, работает демо-режим',e);fb=null}
-}
-/* Пользователь Firebase → сессия сайта. У входа через Telegram нет e-mail: uid вида 'tg:123' */
-const toSession=u=>{const tg=u.uid.startsWith('tg:');
-  return{uid:u.uid,user:{name:u.displayName||(u.email?u.email.split('@')[0]:'Telegram'),email:u.email||'',via:tg?'telegram':(u.providerData[0]?.providerId==='google.com'?'google':'email')}}};
-/* Понятные сообщения вместо кодов ошибок Firebase */
-const fbErr=e=>{const c=(e&&e.code)||'';
-  if(/invalid-credential|wrong-password|user-not-found/.test(c))return t('fWrong');
-  if(/email-already-in-use/.test(c))return t('fExists');
-  if(/weak-password/.test(c))return t('ePass');
-  if(/too-many-requests/.test(c))return t('fMany');
-  if(/^tg\//.test(c))return t('fTg');
-  if(/requires-recent-login/.test(c))return t('fRelogin');
-  if(/popup-closed-by-user|cancelled-popup-request|user-cancelled/.test(c))return '';
-  if(/popup-blocked/.test(c))return t('fPopup');
-  if(/account-exists-with-different-credential/.test(c))return t('fOther');
-  if(/unauthorized-domain|operation-not-allowed/.test(c))return t('fSetup');
-  return t('aNet')};
-/* Единая точка входа: интерфейс не знает, демо это или Firebase */
-const api=async(path,method='GET',body)=>{
-  if(!fb){ // демо: имитируем задержку сети и ответ сервера
-    await new Promise(r=>setTimeout(r,700));
-    if(path==='/auth/login'||path==='/auth/register')return{uid:'demo',user:{name:body.name||body.email.split('@')[0],email:body.email}};
-    return{ok:true};
-  }
-  const {auth,A}=fb;
-  try{
-    if(path==='/auth/login'){const c=await A.signInWithEmailAndPassword(auth,body.email,body.password);return{uid:c.user.uid,user:{name:c.user.displayName||body.email.split('@')[0],email:c.user.email}}}
-    if(path==='/auth/register'){const c=await A.createUserWithEmailAndPassword(auth,body.email,body.password);await A.updateProfile(c.user,{displayName:body.name});return{uid:c.user.uid,user:{name:body.name,email:c.user.email}}}
-    if(path==='/auth/forgot'){await A.sendPasswordResetEmail(auth,body.email).catch(e=>{if(!/user-not-found/.test(e.code))throw e});return{ok:true}}
-    if(path==='/auth/google'){const p=new A.GoogleAuthProvider();p.setCustomParameters({prompt:'select_account'});
-      /* Только всплывающее окно: вход через переход на страницу Google (redirect) не работает на GitHub Pages
-         в браузерах, которые блокируют сторонние cookie (Chrome, Safari, Firefox) — пользователь вернётся не вошедшим. */
-      return toSession((await A.signInWithPopup(auth,p)).user)}
-    if(path==='/auth/telegram'){const r=await fetch(TG_AUTH_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)});
-      const d=await r.json().catch(()=>({}));if(!r.ok||!d.token)throw{code:'tg/'+(d.error||'failed')};
-      const c=await A.signInWithCustomToken(auth,d.token);
-      if(!c.user.displayName&&d.name)await A.updateProfile(c.user,{displayName:d.name});
-      return toSession({...c.user,displayName:c.user.displayName||d.name,uid:c.user.uid,providerData:[]})}
-    if(path==='/auth/logout'){await A.signOut(auth);return{ok:true}}
-    if(path==='/auth/me'&&method==='DELETE'){await A.deleteUser(auth.currentUser);return{ok:true}}
-  }catch(e){throw new Error(fbErr(e))}
-  return{ok:true};
-};
-/* Сохранение в базу (если Firebase подключён). Ошибка сети не ломает интерфейс */
-async function save(col,data){
-  if(!fb)return false;
-  try{const {F,db}=fb;await F.addDoc(F.collection(db,col),{...data,createdAt:F.serverTimestamp()});return true}catch(e){console.warn('Не сохранилось в',col,e);return false}
-}
-let session=store.get('tamyr-session',null),aMode='login';
-/* Проверка e-mail: латиница, цифры и . _ % + - до «@»; домен из частей через точку; зона только из букв.
-   Не пропускает «a@b», «a..b@mail.ru», «.a@mail.ru», «a@mail», «a@mail.r», кириллицу и пробелы. */
-const EMAIL_RE=/^[a-z0-9](?:[a-z0-9._%+-]{0,62}[a-z0-9])?@(?:[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\.)+[a-z]{2,24}$/i;
-const emailOk=e=>EMAIL_RE.test(e)&&!/\.\./.test(e);
-/* Частые опечатки в домене: gmial.com, mail.ry, yandex.r… — подсказываем правильный адрес */
-const DOMAINS=['gmail.com','mail.ru','yandex.ru','yandex.kz','ya.ru','inbox.ru','list.ru','bk.ru','icloud.com','outlook.com','hotmail.com','yahoo.com'];
-function lev(a,b){const d=[...Array(b.length+1).keys()];for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const q=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=q}}return d[b.length]}
-function emailTypo(e){const [u,dm]=e.split('@');if(!dm||DOMAINS.includes(dm))return null;
-  const best=DOMAINS.map(x=>[x,lev(dm,x)]).sort((a,b)=>a[1]-b[1])[0];return best[1]<=2?u+'@'+best[0]:null}
-/* Контакт для ответа наставника: @username / t.me/username в Telegram или e-mail */
-function contactCheck(raw){
-  const c=raw.trim().replace(/\s+/g,'');
-  const tg=c.match(/^(?:https?:\/\/)?(?:t\.me\/|telegram\.me\/|@)([a-z][a-z0-9_]{4,31})$/i);
-  if(tg)return{ok:true,v:'@'+tg[1]};
-  if(c.includes('@')&&c.indexOf('@')>0){const e=c.toLowerCase();if(!emailOk(e))return{ok:false};const fix=emailTypo(e);return fix?{ok:false,fix}:{ok:true,v:e}}
-  return{ok:false};
-}
-function renderAuthSlot(){
-  if(!session){$('authSlot').innerHTML=`<button type="button" class="login" id="openAuth">${esc(t('aLogin'))}</button>`;$('openAuth').onclick=()=>openAuth('login');return}
-  const u=session.user;$('authSlot').innerHTML=`<div class="me"><button type="button" id="meBtn" aria-label="${esc(t('acc'))}">${esc((u.name||u.email)[0].toUpperCase())}</button></div>`;
-  $('meBtn').onclick=e=>{e.stopPropagation();const box=$('meBtn').parentNode;let m=box.querySelector('.menu');if(m){m.remove();return}
-    if(openPick)openPick();m=document.createElement('div');m.className='menu';
-    m.innerHTML=`<div class="who"><b>${esc(u.name)}</b><small>${esc(u.email||t('via')[u.via||'email'])}</small></div><a class="item" href="#account"><span>${esc(t('acc'))}</span></a><button type="button" class="item" id="meOut"><span>${esc(t('logout'))}</span></button>`;
-    box.appendChild(m);openPick=()=>{m.remove();openPick=null};m.onclick=ev=>ev.stopPropagation();
-    m.querySelector('a').onclick=()=>openPick&&openPick();$('meOut').onclick=logout};
-}
-function renderAccount(){
-  if(!session){$('accTitle').textContent='';return}
-  $('accTitle').textContent=t('accHi')(session.user.name);
-  const rs=store.get('tamyr-requests',[]);
-  $('accReqL').innerHTML=rs.length?rs.slice().reverse().map(r=>`<li><b>${esc(cName(r.city))}</b> · ${esc(sName(r.spec))}<br><small class="note">${esc(t('topics')[r.topic])} · ${new Date(r.at).toLocaleDateString(lang==='kk'?'kk-KZ':'ru-RU')}</small></li>`).join(''):`<li class="note">${esc(t('accEmpty'))}</li>`;
-  $('accDataL').innerHTML=`<li>${esc(t('aName'))}: <b>${esc(session.user.name)}</b></li>${session.user.email?`<li>E-mail: <b>${esc(session.user.email)}</b></li>`:''}<li>${esc(t('accVia'))}: <b>${esc(t('via')[session.user.via||'email'])}</b></li><li class="note">${esc(t('accMin'))}</li>`;
-}
-function setMode(m){
-  aMode=m;const reg=m==='register',fg=m==='forgot';
-  $('aSeg').classList.toggle('r',reg);$('aSeg').classList.toggle('hidden',fg);
-  $('aSeg').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));
-  $('fName').classList.toggle('hidden',!reg);$('fAge').classList.toggle('hidden',!reg);
-  $('fPass').classList.toggle('hidden',fg);$('fForgot').classList.toggle('hidden',m!=='login');$('aSocial').classList.toggle('hidden',fg);
-  $('aPassIn').autocomplete=reg?'new-password':'current-password';
-  $('aTitle').textContent=t(fg?'aTForgot':reg?'aTReg':'aTLogin');$('aSub').textContent=t(fg?'aSForgot':reg?'aSReg':'aSLogin');
-  $('aSubmit').textContent=t(fg?'aSend':reg?'aCreate':'aEnter');$('aErr').textContent='';
-}
-function openAuth(m){if(openPick)openPick();setMode(m);$('authOv').classList.remove('hidden');setTimeout(()=>$(m==='register'?'aNameIn':'aEmail').focus(),50)}
-const closeAuth=()=>$('authOv').classList.add('hidden');
-function logout(){api('/auth/logout','POST').catch(()=>{});session=null;store.set('tamyr-session',null);if(openPick)openPick();renderAuthSlot();if(location.hash==='#account')location.hash='#compare'}
-$('aSeg').onclick=e=>{const b=e.target.closest('[data-m]');if(b)setMode(b.dataset.m)};
-$('aClose').onclick=closeAuth;$('authOv').onclick=e=>{if(e.target.id==='authOv')closeAuth()};
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('authOv').classList.contains('hidden'))closeAuth()});
-$('aEye').onclick=()=>{const i=$('aPassIn');i.type=i.type==='password'?'text':'password'};
-$('aForgot').onclick=()=>setMode('forgot');
-/* Вход через Google и Telegram. Без подключённого Firebase (демо) честно говорим, что нужен Firebase */
-async function ssoLogin(btn,run){
-  const err=$('aErr');err.textContent='';
-  if(!fb){err.textContent=t('aNoFb');return}
-  const txt=btn.innerHTML;btn.disabled=true;
-  try{const r=await run();if(!r)return;session=r;store.set('tamyr-session',r);closeAuth();renderAuthSlot();renderAccount()}
-  catch(x){err.textContent=x.message}
-  finally{btn.disabled=false;btn.innerHTML=txt}
-}
-$('aGoogle').onclick=()=>ssoLogin($('aGoogle'),()=>api('/auth/google','POST'));
-let tgLib=null;
-const loadTg=()=>tgLib||(tgLib=new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://telegram.org/js/telegram-widget.js?22';s.async=true;
-  s.onload=()=>ok(window.Telegram);s.onerror=()=>{tgLib=null;no(new Error(t('aNet')))};document.head.appendChild(s)}));
-$('aTg').onclick=()=>ssoLogin($('aTg'),async()=>{
-  const TG=await loadTg();
-  const user=await new Promise(ok=>TG.Login.auth({bot_id:TG_BOT_ID,request_access:false,lang:lang==='kk'?'kk':'ru'},ok));
-  if(!user)return null; // окно закрыли
-  return api('/auth/telegram','POST',user);
-});
-if(TG_BOT_ID&&TG_AUTH_URL)$('aTg').classList.remove('hidden');
-$('aForm').onsubmit=async e=>{
-  e.preventDefault();
-  const name=$('aNameIn').value.trim(),email=$('aEmail').value.trim().toLowerCase(),pass=$('aPassIn').value,err=$('aErr');
-  if(aMode==='register'&&!name)return err.textContent=t('eName');
-  if(!emailOk(email)){replay($('aEmail'),'shake');return err.textContent=t('eEmail')}
-  const fix=emailTypo(email);if(fix&&$('aEmail').dataset.warned!==email){$('aEmail').dataset.warned=email;return err.textContent=t('eTypo')(fix)}
-  if(aMode!=='forgot'&&pass.length<8)return err.textContent=t('ePass');
-  if(aMode==='register'&&!$('aAge').checked)return err.textContent=t('eAge');
-  err.textContent='';const btn=$('aSubmit'),txt=btn.textContent;btn.disabled=true;btn.innerHTML='<span class="spin"></span>';
-  try{
-    if(aMode==='forgot'){await api('/auth/forgot','POST',{email});err.style.color='var(--blue)';err.textContent=t('aSent');setTimeout(()=>err.style.color='',3000);return}
-    const r=await api(aMode==='login'?'/auth/login':'/auth/register','POST',aMode==='login'?{email,password:pass}:{name,email,password:pass});
-    session=r;store.set('tamyr-session',r);$('aPassIn').value='';closeAuth();renderAuthSlot();renderAccount();
-  }catch(x){err.textContent=x.message}
-  finally{btn.disabled=false;btn.textContent=txt}
-};
-$('accOut').onclick=logout;
-$('accDel').onclick=async()=>{try{await api('/auth/me','DELETE')}catch(e){$('accTitle').textContent=e.message;return}store.set('tamyr-requests',[]);logout()};
 
 /* ---------- Тема: светлая / тёмная (по умолчанию как в системе) ---------- */
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
@@ -624,15 +433,13 @@ document.querySelectorAll('[data-lang]').forEach(b=>b.onclick=()=>{lang=b.datase
 addEventListener('hashchange',route);
 $('parents').onchange=renderCompare;$('junior').onchange=renderCompare;$('net').onchange=renderCompare;
 /* Сообщение для родителей */
-const SITE_URL='https://tamyr-gentle-mates.vercel.app/';
+const SITE_URL=location.origin+location.pathname; // ссылка ведёт туда, где открыт сайт
 function shareText(){
   const R=compare(calcState());
   return t('shMsg')({H:cName(st.home),N:cName(st.now),S:sName(st.spec),hs:th(R.hs),ns:th(R.ns),hr:th(R.hr),nr:th(R.nr),lh:R.lhK,ln:R.lnK});
 }
 $('shareBtn').onclick=()=>{const b=$('shareBox'),x=shareText();$('shText').value=x;
-  const u=calcLink();
-  $('shTg').href='https://t.me/share/url?url='+encodeURIComponent(u)+'&text='+encodeURIComponent(x);
-  $('shWa').href='https://wa.me/?text='+encodeURIComponent(x+'\n'+u);b.classList.toggle('hidden');if(!b.classList.contains('hidden'))replay(b,'replay')};
+  b.classList.toggle('hidden');if(!b.classList.contains('hidden'))replay(b,'replay')};
 $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shText').value);$('shCopy').textContent=t('shDone')}catch(e){$('shText').select();$('shCopy').textContent=t('shSel')}
   setTimeout(()=>$('shCopy').textContent=t('shCopy'),2000)};
 /* Ссылка на этот же расчёт: города, сфера и переключатели в адресе (без личных данных) */
@@ -640,7 +447,7 @@ function calcState(){return{h:st.home,n:st.now,s:st.spec,p:+$('parents').checked
 const calcLink=()=>{const c=calcState();return SITE_URL+'?'+new URLSearchParams(Object.entries(c).map(([k,v])=>[k,String(v)])).toString()+'#compare'};
 function applyCalc(raw){
   const c=parseCalc(raw);if(!c)return false;
-  st.home=c.h;st.now=c.n;st.spec=c.s;$('parents').checked=c.p==1;$('junior').checked=c.j!=0;$('net').checked=c.r!=0;
+  if(c.n===HOME)return false;st.home=HOME;st.now=c.n;st.spec=c.s;$('parents').checked=c.p==1;$('junior').checked=c.j!=0;$('net').checked=c.r!=0;
   if(P.home){P.home.draw();P.now.draw();P.spec.draw()}renderCompare();return true}
 $('linkBtn').onclick=async()=>{const b=$('linkBtn');try{await navigator.clipboard.writeText(calcLink());b.textContent=t('linkDone')}catch(e){prompt('',calcLink())}setTimeout(()=>b.textContent=t('linkBtn'),2000)};
 /* Мои расчёты: до 8 сравнений, только в localStorage этого браузера */
@@ -658,46 +465,6 @@ $('saveBtn').onclick=()=>{const c=parseCalc(calcState());if(!c)return;const key=
 $('savedBox').onclick=e=>{const o=e.target.closest('[data-sv]'),d=e.target.closest('[data-sd]'),list=store.get(SAVED,[]);
   if(d){list.splice(+d.dataset.sd,1);store.set(SAVED,list);renderSaved()}
   else if(o&&applyCalc(list[+o.dataset.sv]))$('res').scrollIntoView({behavior:'smooth',block:'nearest'})};
-$('askBtn').onclick=()=>{rq.city=st.home;rq.spec=st.spec;rq.org=null;$('rOrgIn').value='';P.rCity.draw();P.rSpec.draw();showReqForm()};
-$('topics').onclick=e=>{const b=e.target.closest('[data-t]');if(b){topic=+b.dataset.t;renderStatic()}};
-$('rSend').onclick=()=>{
-  const inC=$('rContactIn'),raw=inC.value.trim();
-  if(!rq.city||!rq.spec||topic===null){$('rErr').textContent=t('rErr');$('rErr').classList.remove('hidden');replay($('rErr'),'shake');return}
-  let c='';
-  if(raw){const cc=contactCheck(raw);  // контакт необязателен: проверяем, только если указан
-    if(cc.fix&&inC.dataset.warned===raw){cc.ok=true;cc.v=raw.toLowerCase()} // второе нажатие: пользователь уверен в адресе
-    if(!cc.ok){if(cc.fix)inC.dataset.warned=raw;$('rErr').textContent=cc.fix?t('eTypo')(cc.fix):t('rErrC');$('rErr').classList.remove('hidden');replay(inC,'shake');inC.focus();return}
-    c=cc.v;inC.value=c}
-  $('rErr').classList.add('hidden');
-  const orgName=$('rOrgIn').value.trim(),orgClean=orgName.replace(/^[«"“„']+|[»"”']+$/g,''),org=rq.org&&rq.org.nm===orgName?rq.org:{nm:orgName,web:''};
-  const list=store.get('tamyr-requests',[]);list.push({city:rq.city,spec:rq.spec,topic,at:Date.now()});store.set('tamyr-requests',list); // только в этом браузере
-  const msg=t('reqMsg')({C:cName(rq.city),S:sName(rq.spec),O:orgClean,T:t('topics')[topic],X:$('rText').value.trim(),R:c}),ct=CONTACTS[rq.city];
-  $('okText').textContent=t('okText');
-  const q=org.nm||sName(rq.spec);
-  $('okAction').innerHTML=`<textarea readonly id="okMsg" style="min-height:150px;margin:6px 0 12px">${esc(msg)}</textarea>`+
-    `<div class="okBtns"><button type="button" class="cta" id="okCopy">${esc(t('shCopy'))}</button>`+
-    (org.web?`<a class="cta ghost" target="_blank" rel="noopener" href="${esc(org.web)}">${esc(t('okSite'))}</a>`:'')+
-    `<a class="cta ghost" target="_blank" rel="noopener" href="${esc(twoGis(q,rq.city))}">${esc(t('ok2gis'))}</a>`+
-    (ct?`<a class="cta ghost" target="_blank" rel="noopener" href="https://t.me/${encodeURIComponent(ct.tg)}">${esc(t('openTg'))} ${esc(ct.name)}</a>`:'')+`</div>`;
-  $('okCopy').onclick=async()=>{const b=$('okCopy');try{await navigator.clipboard.writeText(msg);b.textContent=t('shDone')}catch(e){$('okMsg').select();b.textContent=t('shSel')}setTimeout(()=>b.textContent=t('shCopy'),2000)};
-  $('reqForm').classList.add('hidden');$('reqOk').classList.remove('hidden');replay($('reqOk'),'replay');
-};
-/* Кнопка «Подготовить обращение» в карточке организации на карте → вкладка «Люди» с городом, сферой и организацией */
-document.addEventListener('click',e=>{const b=e.target.closest('.popAsk');if(!b)return;const o=cItems[+b.dataset.o];if(!o)return;
-  rq.city=cs.city;rq.spec=cs.spec;rq.org={nm:o.nm,web:/^https?:\/\//.test(o.web)?o.web:''};
-  P.rCity.draw();P.rSpec.draw();$('rOrgIn').value=o.nm;showReqForm();location.hash='#people'});
-function showReqForm(){$('reqOk').classList.add('hidden');$('reqForm').classList.remove('hidden')}
-$('rAgain').onclick=()=>{topic=null;rq.org=null;$('rText').value='';$('rContactIn').value='';$('rOrgIn').value='';renderStatic();showReqForm()};
-$('susQs').onclick=e=>{const b=e.target.closest('[data-sq]');if(b){sus[+b.dataset.sq]=+b.dataset.sv;renderSus()}};
-$('susSend').onclick=()=>{if(sus.includes(null)){$('susErr').classList.remove('hidden');return}
-  $('susErr').classList.add('hidden');const all=store.get('tamyr-sus',[]);all.push(susScore(sus));store.set('tamyr-sus',all);save('sus',{score:susScore(sus)});sus=Array(10).fill(null);renderSus()};
-$('svWhen').onclick=e=>{const b=e.target.closest('[data-w]');if(b){when=+b.dataset.w;renderSurvey()}};
-$('svQs').onclick=e=>{const b=e.target.closest('[data-q]');if(b){ans[+b.dataset.q]=+b.dataset.a;renderSurvey()}};
-$('svSend').onclick=()=>{
-  if(when===null||ans.includes(null)){$('svErr').classList.remove('hidden');$('svOk').classList.add('hidden');return}
-  const all=store.get(SV_KEY,[]);all.push({w:when,a:ans.slice()});store.set(SV_KEY,all); // только в этом браузере, без имени
-  when=null;ans=[null,null];$('svErr').classList.add('hidden');$('svOk').classList.remove('hidden');renderSurvey();
-};
 
 const careerCards=[
  ['aktobe','it','Телеканал AQTOBE','AQTOBE телеарнасы','#d3eaff','#337af3','tv.svg'],
@@ -811,7 +578,6 @@ function renderJobs(){
 applyLang();
 $('cityBtn').onclick=()=>{route.fromCalc=1};
 $('hHowBtn').onclick=()=>$('hSteps').scrollIntoView({behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
-initFirebase().then(renderSurvey);
 /* Офлайн-режим для слабого интернета: кэшируем страницу после первого визита */
 try{if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{})}catch(e){}
 }

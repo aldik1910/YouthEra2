@@ -40,7 +40,42 @@ const SPECS={ // [рус, каз, средняя по отрасли в РК, II
 const city=k=>{const c=CITIES[k];return{ru:c[0],kk:c[1],regRu:c[2],regKk:c[3],wage:c[4],pm:c[5],rent:c[6]}};
 /* Оценка зарплаты по сфере в регионе: отраслевая средняя по РК × (средняя по региону / средняя по РК).
    Это расчётная оценка, а не официальная цифра: БНС не публикует зарплату по отрасли для каждого города. */
-const salary=(s,k)=>Math.round(SPECS[s][2]*city(k).wage/NAT_WAGE);
+/* Настоящие данные БНС по городам: бюллетени региональных департаментов «Численность и заработная плата работников
+   (III квартал 2026 года)», опубл. на stat.gov.kz 09.12.2026, лист 11 (Астана, Алматы, Шымкент) или лист 11.x по городу-центру.
+   Ссылки на все 20 файлов — docs/bns-sources.md.
+   [зарплата, ₸ в месяц до налогов; списочная численность работников, человек]. */
+const REG_DATA={
+ aktau:{it:[399805,1052],ind:[1173084,26157],mine:[1465921,16688],build:[794571,1428],trans:[823652,7944],trade:[390766,5073],fin:[784142,1912],med:[352953,11256],edu:[271345,16583]},
+ aktobe:{it:[425447,1449],ind:[590649,26596],mine:[734409,7011],build:[488690,3505],trans:[616786,13411],trade:[347774,9364],fin:[617639,2308],med:[318018,16203],edu:[345164,30717],agro:[386696,525]},
+ almaty:{it:[962433,30203],ind:[585301,46333],mine:[740157,1932],build:[672988,13122],trans:[696321,47983],trade:[583577,86430],fin:[1152047,50692],med:[379110,71656],edu:[367606,111695],agro:[451756,762]},
+ astana:{it:[927300,28944],ind:[692312,28377],mine:[1109441,1866],build:[648552,12617],trans:[801040,26979],trade:[505665,34666],fin:[1163909,17637],med:[436381,51968],edu:[440211,77579],agro:[391793,1458]},
+ atyrau:{it:[502190,1524],ind:[1105118,20380],mine:[1736077,5500],build:[653603,8345],trans:[735903,12122],trade:[426445,5540],fin:[700864,2129],med:[383300,12013],edu:[334140,22048],agro:[78536,74]},
+ karaganda:{it:[460812,1542],ind:[561164,25993],mine:[669615,6844],build:[718973,3135],trans:[585466,11721],trade:[382292,16540],fin:[674163,2929],med:[360492,19772],edu:[303943,27208],agro:[409005,127]},
+ kokshetau:{it:[444488,430],ind:[434704,6165],build:[826768,2242],trans:[541549,3865],trade:[400737,4268],fin:[585567,1510],med:[342789,6683],edu:[311372,12026]},
+ konaev:{it:[1127368,186],ind:[469367,1949],build:[490043,316],trans:[395572,1459],trade:[508401,200],fin:[558900,1110],med:[293838,1944],edu:[259883,2849],agro:[342213,682]},
+ kostanay:{it:[407038,1118],ind:[475805,14875],build:[513985,2984],trans:[534666,5862],trade:[393937,7946],fin:[609053,2065],med:[385418,8769],edu:[342312,12588],agro:[667216,163]},
+ kyzylorda:{it:[470711,760],ind:[601997,11818],mine:[939103,5036],build:[470151,5736],trans:[621762,8205],trade:[302697,3033],fin:[637557,2013],med:[359919,13403],edu:[290567,23587],agro:[475582,1023]},
+ oral:{it:[380690,941],ind:[425518,10583],mine:[1453104,826],build:[490910,2214],trans:[528494,4663],trade:[286191,7002],fin:[590247,1784],med:[335240,12494],edu:[274002,21079],agro:[473690,686]},
+ oskemen:{it:[511993,1262],ind:[620683,24177],mine:[687464,1575],build:[547239,4417],trans:[517694,3652],trade:[410402,7839],fin:[647648,1924],med:[367061,12254],edu:[292340,17006],agro:[423437,178]},
+ pavlodar:{it:[468964,822],ind:[594654,28237],mine:[468986,474],build:[702067,2412],trans:[550925,7053],trade:[368144,7444],fin:[599716,1823],med:[341185,12695],edu:[314886,16857],agro:[407918,336]},
+ petropavl:{it:[427085,603],ind:[422535,9810],build:[477556,1286],trans:[506567,4591],trade:[264055,4308],fin:[591777,1448],med:[338620,8002],edu:[315419,11204]},
+ semey:{it:[468487,387],ind:[488811,11232],mine:[859568,871],build:[643445,2793],trans:[542439,5206],trade:[372413,3710],fin:[618353,1974],med:[342519,11394],edu:[334868,17461],agro:[449978,310]},
+ shymkent:{it:[419700,1285],ind:[457358,20157],mine:[653184,207],build:[471925,4481],trans:[716434,11991],trade:[350917,14013],fin:[615523,4149],med:[302178,33876],edu:[297141,67318],agro:[357739,2167]},
+ taldykorgan:{it:[401389,173],ind:[375497,7036],build:[505367,1103],trans:[419219,1783],trade:[321878,1925],fin:[598450,1559],med:[338054,7286],edu:[281366,11846],agro:[325279,1103]},
+ taraz:{it:[409910,714],ind:[448227,12268],mine:[1106313,83],build:[465896,1369],trans:[546848,9564],trade:[266523,4789],fin:[544167,2501],med:[301793,17015],edu:[231128,28795]},
+ turkistan:{it:[455679,299],ind:[326838,1373],build:[296801,1241],trans:[334464,1566],trade:[320423,373],fin:[601836,1001],med:[355283,9315],edu:[290057,18408]},
+ zhezkazgan:{it:[455144,111],ind:[835151,14725],build:[644126,920],trans:[732077,2807],trade:[304342,639],fin:[532489,570],med:[418428,3778],edu:[260165,4715],agro:[99415,3]}
+};
+/* Средняя по маленькой группе работников ненадёжна (пара крупных зарплат её сильно сдвигает): берём реальную цифру,
+   только если в отрасли города работает не меньше MIN_STAFF человек, иначе — оценка. */
+const MIN_STAFF=300;
+const REG_SPEC=Object.fromEntries(Object.entries(REG_DATA).map(([c,o])=>[c,Object.fromEntries(Object.entries(o).map(([k,v])=>[k,v[0]]))]));
+const hasReal=(s,k)=>!!(REG_DATA[k]&&REG_DATA[k][s]&&REG_DATA[k][s][1]>=MIN_STAFF);
+/* Сравнивать можно только одинаково посчитанные цифры: реальные данные берём, лишь когда они есть для ОБОИХ городов.
+   Иначе реальная цифра одного города против завышенной оценки другого исказит разницу. */
+const isReal=(s,k,other)=>hasReal(s,k)&&(!other||hasReal(s,other));
+/* Если реальной цифры нет — оценка: средняя по отрасли в РК × (средняя по региону / средняя по РК). На сайте помечается «*». */
+const salary=(s,k,other)=>isReal(s,k,other)?REG_SPEC[k][s]:Math.round(SPECS[s][2]*city(k).wage/NAT_WAGE);
 const leftover=(sal,rent,pm)=>sal-rent-pm;   // главная формула: зарплата − аренда − прожиточный минимум
 const th=v=>Math.round(v/1000);               // в тыс. ₸
 /* Типичная зарплата: медиана/средняя по РК, III кв. 2026 (БНС) = 332 259 / 463 834 ≈ 0,72 */
@@ -71,19 +106,19 @@ function parseCalc(c){
   return{h,n,s,p:flag(c.p,0),j:flag(c.j,1),r:flag(c.r,1)};
 }
 /* Зарплата с учётом переключателей: начинающий (медиана) и «на руки» */
-const payFor=(s,k,j,r)=>{let v=salary(s,k);if(j)v*=MED_RATIO;if(r)v=netPay(v);return Math.round(v)};
+const payFor=(s,k,j,r,other)=>{let v=salary(s,k,other);if(j)v*=MED_RATIO;if(r)v=netPay(v);return Math.round(v)};
 /* Полный расчёт сравнения. Всё в тенге, кроме полей *K (тыс. ₸, как на экране) */
 function compare(c){
-  const h=city(c.h),n=city(c.n),hs=payFor(c.s,c.h,c.j,c.r),ns=payFor(c.s,c.n,c.j,c.r),hr=c.p?0:h.rent;
+  const h=city(c.h),n=city(c.n),hs=payFor(c.s,c.h,c.j,c.r,c.n),ns=payFor(c.s,c.n,c.j,c.r,c.h),hr=c.p?0:h.rent;
   const lh=leftover(hs,hr,h.pm),ln=leftover(ns,n.rent,n.pm),lhK=th(lh),lnK=th(ln);
   /* Порог: зарплата в другом городе, при которой там оставалось бы столько же, сколько дома */
   const need=n.rent+n.pm+lh;
-  return{hs,ns,hr,nr:n.rent,hpm:h.pm,npm:n.pm,lh,ln,lhK,lnK,diffK:Math.abs(lhK-lnK),need,needK:th(need),
+  return{real:isReal(c.s,c.h,c.n),hs,ns,hr,nr:n.rent,hpm:h.pm,npm:n.pm,lh,ln,lhK,lnK,diffK:Math.abs(lhK-lnK),need,needK:th(need),
     showNeed:lh>0,verdict:verdictKey(lhK,lnK)};
 }
 /* Поиск по списку: регистр, ё/е и казахские буквы не мешают (Ақтөбе ≈ актобе) */
 const KZ={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е','й':'и'};
 const norm=x=>String(x).toLowerCase().replace(/[әғқңөұүһіёй]/g,ch=>KZ[ch]).replace(/[^a-zа-я0-9]+/g,' ').trim();
 const matches=(hay,q)=>{const n=norm(q);return!n||norm(hay).includes(n)};
-if(typeof module!=='undefined')module.exports={CITIES,SPECS,NAT_PM,NAT_WAGE,MED_RATIO,MRP,HOME_KEYS,city,salary,leftover,th,netPay,verdictKey,juniorNetLeft,
+if(typeof module!=='undefined')module.exports={REG_DATA,REG_SPEC,MIN_STAFF,hasReal,isReal,CITIES,SPECS,NAT_PM,NAT_WAGE,MED_RATIO,MRP,HOME_KEYS,city,salary,leftover,th,netPay,verdictKey,juniorNetLeft,
   pairOk,parseCalc,payFor,compare,norm,matches};
