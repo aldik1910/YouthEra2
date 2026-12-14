@@ -1,0 +1,128 @@
+/* Tamyr — visual layer */
+body{
+ --bg:light-dark(#fffdf8,#101728);--ink:light-dark(#111a31,#f6f8ff);
+ --mute:light-dark(#596780,#adc0df);--card:light-dark(#fff,#1c2840);
+ --alt:light-dark(#eff6ff,#16223a);--line:light-dark(#d8e3f2,#334768);
+ --blue:light-dark(#276de0,#84b9ff);--blue-soft:light-dark(#e5f0ff,#213c68);
+ --fb:Nunito,system-ui,sans-serif;--fh:var(--fb);
+ --edge:light-dark(#c1d6f1,#293956);
+ font-weight:550;line-height:1.48;min-height:100vh
+}
+.wrap{max-width:1220px;padding-inline:32px}
+.nav{background:var(--bg);border-color:var(--line)}
+.nav .top{min-height:72px}
+.brand{font-weight:1000;letter-spacing:-.055em;font-size:27px;gap:6px;color:var(--blue)}
+.brand svg{width:29px;height:29px}
+.tabs{gap:3px}
+.tabs a{font-weight:800;letter-spacing:-.02em;padding-inline:11px;color:var(--ink);border-radius:10px;font-size:15px}
+.tabs a[aria-current=page]{background:none;color:var(--blue)}
+.lang,.theme{background:var(--alt);border-radius:12px}
+.lang button{border-radius:9px;font-weight:850;min-height:34px}
+.lang button[aria-pressed=true]{color:var(--blue)}
+.theme{width:38px;height:38px}
+@media(min-width:1190px){
+ .nav{display:grid;grid-template-columns:minmax(0,1220px);justify-content:center;align-items:center}
+ .nav .wrap{grid-area:1/1;width:100%}
+ .nav .top{min-height:80px;justify-content:space-between;pointer-events:none;z-index:1}
+ .top .right,.brand{pointer-events:auto}.brand{flex:none}
+ .nav .wrap:nth-child(2){padding-left:165px;padding-right:311px}
+ .tabs{justify-content:safe center;padding:0}.tabs a{padding-inline:9px}
+}
+.cta:not(.link),.login{
+ --btn:#347ff2;--edge-btn:#245acc;
+ background:var(--btn);border:2px solid var(--edge-btn);border-radius:13px;color:white;
+ font-weight:950;line-height:1.18;box-shadow:0 5px var(--edge-btn);justify-content:center;
+ letter-spacing:-.015em;transition:transform .15s,box-shadow .15s,filter .15s;margin-bottom:5px
+}
+.cta.ghost:not(.link){--btn:#5a64e9;--edge-btn:#404ac3}
+.login{min-height:40px;font-size:15px;border-radius:10px;box-shadow:0 4px var(--edge-btn)}
+.cta:not(.link):enabled:hover,a.cta:not(.link):hover,.login:hover{filter:brightness(1.06);transform:translateY(-2px)}
+.cta:not(.link):active,.login:active{transform:translateY(4px);box-shadow:0 1px var(--edge-btn)}
+.cta:disabled{--btn:#8897b0;--edge-btn:#687b96;transform:none}
+.page :is(h1,h2),.pos .big2{font-weight:1000;letter-spacing:-.042em;line-height:1.06;text-wrap:balance}
+.page h3{font-weight:900;letter-spacing:-.025em}
+.page:not(.land){padding:46px 0 80px}
+.page:not(.land)>.wrap>h2{font-size:clamp(32px,4.3vw,56px);max-width:22em}
+.page:not(.land)>.wrap>.lead{max-width:44em;font-size:clamp(17px,1.65vw,21px);margin-top:14px}
+.hero{padding:30px 0 65px;gap:6%;grid-template-columns:1.08fr 1fr}
+.hero h1{font-size:clamp(44px,5.45vw,76px);line-height:1.04}
+.hero h1::first-line{color:var(--blue)}
+.hero .lead{font-size:clamp(17px,1.48vw,20px);line-height:1.46}
+.hero .acts2{gap:14px}
+.hero .cta{font-size:clamp(15px,1.28vw,19px);text-transform:uppercase;min-height:52px;padding:10px 18px}
+.summit{display:block;width:100%;max-width:405px;height:auto;margin:0 auto -1px;pointer-events:none}
+.rcpt,.sect,.tile,.fact,.res,.steps li,.modal,.pc>div{background:var(--card);border:2px solid var(--line);box-shadow:0 5px 0 var(--edge);border-radius:22px}
+.rcpt{padding:19px 25px 22px;position:relative}
+.rcpt .cap{font-size:14px;margin-bottom:8px;font-weight:750}
+.rr{padding:7px 0}.rr b,.row b{font-weight:800}.rr.tot{border-color:var(--line);padding-top:11px}
+.rr.tot b{font-size:40px}.rcpt .note{font-size:13px;margin-top:6px}
+.lsec{border:0;position:relative}
+#hSteps,footer{background:var(--alt)}
+#hSteps::before{content:"";position:absolute;inset:-20px 0 auto;height:22px;background:var(--alt);clip-path:polygon(0 65%,9% 88%,22% 25%,34% 78%,51% 8%,67% 66%,79% 29%,90% 53%,100% 25%,100% 100%,0 100%)}
+.lsec h2{font-size:clamp(32px,4vw,48px);text-align:center}
+.steps{gap:18px}.steps li,.pc>div{padding:22px}.steps .k{font-size:42px}.steps a{font-weight:900}
+.pc{gap:20px}.grid2,.grid3{gap:24px}
+#p-people .tile{background:var(--alt);align-self:start;padding:0 28px 24px;text-align:center}
+#p-people .summit{max-width:340px;margin:0 auto 20px;border-bottom:3px solid var(--edge)}
+#p-people .tile h3{font-size:29px}
+#p-people .tile p{margin:12px 0 20px}
+#p-people .tile p:last-child{margin-bottom:0}
+#p-people .grid2{grid-template-columns:1.3fr 1fr;align-items:start;margin-top:30px!important}
+#reqForm{padding:26px}
+.field>span{font-size:15px;color:var(--ink);font-weight:850}
+.pick>button,body input[type=text],body textarea,.chip,.menu,.modal input:not([type=checkbox]){border:2px solid var(--line);border-radius:13px;background:var(--card)}
+.pick>button{min-height:55px}.chip{font-size:15px;font-weight:750;padding:7px 13px}
+.pick>button:hover,.chip:hover,.field :is(input,textarea):focus{border-color:var(--blue)}
+.chip[aria-pressed=true]{font-weight:850;background:var(--blue-soft)}
+.sw{font-weight:800}.sw small{font-weight:600}
+.res .big .n{font-weight:1000;font-size:clamp(46px,6.5vw,92px)}
+.res .acts2{gap:14px}.cta.link{font-weight:800}
+.tbl th,.stat .h{font-weight:800}.modal{box-shadow:0 7px var(--edge),var(--shadow)}
+footer{font-weight:650}
+@media(max-width:960px){
+ .hero{grid-template-columns:1fr;gap:22px;padding-top:42px;text-align:center}
+ .hero>div{max-width:640px;margin:auto;width:100%}.hero .lead{margin-inline:auto}.hero .acts2{justify-content:center}
+ .hero h1{font-size:clamp(39px,7vw,57px)}.hero .summit{max-width:300px}.rcpt{text-align:left}
+ .res{position:static}.wrap{padding-inline:22px}
+}
+@media(max-width:760px){
+ #p-people .grid2,.pc{grid-template-columns:1fr}
+ .wrap{padding-inline:16px}.nav .top{min-height:62px}
+ .nav .right{gap:6px}.tabs{padding-bottom:7px}.tabs a{padding-inline:10px;min-height:36px}
+ .brand{font-size:22px}.brand svg{width:24px;height:24px}
+ .login{padding:0 12px;min-height:36px}.lang button{padding:0 8px}
+ .page:not(.land){padding-top:30px}.page h2,.calc h1{overflow-wrap:anywhere}
+ .hero{padding-block:32px 50px}.hero .lead{margin-top:16px;font-size:17px}
+ .hero .acts2{margin-top:22px;gap:10px}.hero .cta{font-size:14px;padding:9px 12px}
+ .hero .summit{max-width:260px}
+ .sect,.tile,.fact,.res,.rcpt,#reqForm,.steps li{padding:18px;border-radius:18px}
+ .rr{gap:4px}.rr.hd b,.rr .h{font-size:13px}.rr.tot b{font-size:32px}
+ .lsec{padding-block:48px}.cgrid{gap:24px}.acts2 .cta{max-width:100%;white-space:normal;overflow-wrap:anywhere}
+ .grid2,.grid3{gap:18px}.res .big .n{font-size:clamp(40px,12vw,62px)}
+ #p-people .tile{padding-inline:16px}.chip{font-size:14px;padding-inline:10px}
+ .modal{max-height:90dvh;overflow:auto}
+}
+@media(max-width:520px){.hero .cta{width:100%;font-size:16px;min-height:46px}.steps{grid-template-columns:1fr}.cpicks{grid-template-columns:1fr}.res .cta:not(.link),#rSend{width:100%}}
+@media(min-width:356px) and (max-width:380px){.brand span{display:inline}.nav .right{gap:4px}}
+@media(prefers-reduced-motion:reduce){.cta:hover,.login:hover{transform:none}}
+
+/* ===== Фон «горизонтали»: топографические линии, как на карте местности (Тамыр — корни, своя земля).
+   Линии — один SVG (contours.svg), цвет берём из темы через mask. Плюс лёгкое зерно, чтобы поверхности не были плоскими. ===== */
+#p-home,#p-city{position:relative;isolation:isolate}
+#p-home::before,#p-city::before{
+ content:"";position:absolute;inset:0 0 auto;height:min(820px,100%);z-index:-1;pointer-events:none;
+ background:var(--blue);opacity:.22;
+ -webkit-mask:url(contours.svg) center/cover no-repeat,linear-gradient(#000 55%,transparent);
+ mask:url(contours.svg) center/cover no-repeat,linear-gradient(#000 55%,transparent);
+ -webkit-mask-composite:source-in;mask-composite:intersect
+}
+#p-city::before{height:420px;opacity:.16}
+body.t-dark #p-home::before{opacity:.24}body.t-dark #p-city::before{opacity:.18}
+body::after{
+ content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.045;mix-blend-mode:multiply;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")
+}
+/* Карточки с числами чуть «приподняты» над линиями */
+.rcpt{position:relative;box-shadow:0 1px 0 var(--line),0 18px 40px -28px light-dark(#1b3a6b,#000)}
+body.t-dark::after{mix-blend-mode:screen;opacity:.05}
+@media print{body::after,#p-home::before,#p-city::before{display:none}}

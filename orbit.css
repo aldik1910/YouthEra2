@@ -1,0 +1,31 @@
+/* Кольцо карточек вокруг пингвина (orbit.js). */
+.orb-scene{position:relative;margin:0 auto -1px;padding:calc(var(--R,200px)*.12) 0 calc(var(--R,200px)*.42);perspective:calc(var(--R,200px)*4.2);perspective-origin:50% 20%;pointer-events:none}
+.orb-world{position:relative;transform-style:preserve-3d}
+.orb-world .summit{position:relative;transform:translateZ(0);margin:0 auto -1px}
+.orb-tilt{position:absolute;left:50%;top:52%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(-14deg) rotateZ(-3deg)}
+.orb-tilt::before{content:"";position:absolute;width:calc(var(--R)*2);height:calc(var(--R)*2);left:calc(var(--R)*-1);top:calc(var(--R)*-1);border-radius:50%;
+  box-shadow:inset 0 0 0 1.5px light-dark(rgba(39,109,224,.28),rgba(132,185,255,.32));transform:rotateX(90deg)}
+.orb-spin,.orb-p{position:absolute;left:0;top:0;transform-style:preserve-3d}
+.orb-st{position:absolute;overflow:hidden}
+.orb-pn{position:absolute;left:0;top:0;border-radius:calc(var(--R)*.06);overflow:hidden;
+  background:linear-gradient(100deg,light-dark(#eef4fd,#1f2c47),light-dark(#fbfdff,#26355a) 45%,light-dark(#e1ebf8,#1a2640));
+  box-shadow:inset 0 0 0 1.5px light-dark(#fff,rgba(255,255,255,.08)),inset 0 0 0 2.5px var(--line);
+  font-family:inherit;color:var(--ink);transition:opacity .4s}
+.orb-pn i{position:absolute;left:calc(var(--R)*.07);top:50%;width:calc(var(--R)*.11);height:calc(var(--R)*.11);transform:translateY(-50%);
+  border-radius:28%;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.5)}
+.orb-pn i svg{width:50%;height:50%}
+.orb-pn b{position:absolute;left:calc(var(--R)*.22);top:calc(50% - var(--R)*.085);font-size:calc(var(--R)*.07);line-height:1.1;font-weight:850;letter-spacing:-.02em;white-space:nowrap}
+.orb-pn small{position:absolute;left:calc(var(--R)*.22);top:calc(50% + var(--R)*.008);font-size:calc(var(--R)*.04);line-height:1.15;color:var(--mute);white-space:nowrap}
+.ic-b{background:linear-gradient(150deg,#8fb8ff,#276de0)}.ic-g{background:linear-gradient(150deg,#b6eb7c,#4aa83a)}
+.ic-o{background:linear-gradient(150deg,#ffc996,#f07c2c)}.ic-t{background:linear-gradient(150deg,#9eeadb,#1fa58a)}
+.ic-k{background:linear-gradient(150deg,#ffb8c8,#e2577a)}.ic-y{background:linear-gradient(150deg,#ffe28a,#e0a51b)}
+/* задняя половина кольца — бледные плашки за пингвином; переход плавный через --f (0…1) из orbit.js */
+.orb-spin{will-change:transform}
+.orb-pn{transition:none}
+.orb-pn>*{opacity:var(--f,1)}
+.orb-pn::after{content:"";position:absolute;inset:0;border-radius:inherit;background:light-dark(#e4ecf7,#1a2540);opacity:calc(1 - var(--f,1));pointer-events:none}
+.orb-p .orb-st{opacity:calc(.55 + .45*var(--f,1))}
+/* на телефоне подпись не читается — оставляем только крупное название */
+.orb-scene.sm .orb-pn small{display:none}
+.orb-scene.sm .orb-pn b{top:50%;transform:translateY(-50%);font-size:calc(var(--R)*.1)}
+@media print{.orb-tilt{display:none}}
