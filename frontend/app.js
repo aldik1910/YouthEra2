@@ -71,7 +71,7 @@ srcT:'Откуда цифры',srcMore:'Подробнее о данных',
 srcs:[['БНС','Зарплаты по регионам и отраслям, прожиточный минимум — III квартал 2026.'],['Krisha.kz','Медиана аренды однокомнатной квартиры по городам — на 25.11.2026.'],['Налоги 2026','ОПВ 10%, ВОСМС 2%, ИПН 10–15%, МРП 4 325 ₸.']],
 endT:'Посчитай для своего города',endGo:'Перейти к расчёту',
 cmpTitle:'Сколько у тебя будет оставаться в месяц',cmpLead:'Дома и в городе, куда думаешь уехать. После аренды и прожиточного минимума, по данным БНС и Krisha.kz за 2026 год. Уехать тоже нормальный выбор.',askBtn:'Подготовить обращение в организацию',howT:'Как посчитано',cityBtn:'Плюсы, минусы и карта города',lgRent:'Аренда',lgLife:'Прожиточный минимум',lgLeft:'Остаётся',fSum:v=>`из зарплаты ${v} тыс. ₸`,
-fHome:'Родной город',search:'Найти город',nothing:'Ничего не найдено',fNow:'Куда думаешь уехать',fSpec:'Сфера',fParents:'Дома могу жить у родителей',perMonth:'тыс. ₸ в месяц',
+fHouse:'Где будешь жить',house:['1-комн. квартира','2-комн. квартира','3-комн. квартира','Общежитие'],houseNote:['Аренда — медиана Krisha.kz на 25.11.2026.','Аренда — медиана Krisha.kz на 25.11.2026. Можно снимать вдвоём — тогда раздели сумму сам.','Аренда — медиана Krisha.kz на 25.11.2026.','Общежитие вуза — если учишься. Цены по городам не публикуются: берём верхнюю границу диапазона 2026–2027 (BES.media): Астана и Алматы до 40 тыс. ₸, другие регионы до 21,5 тыс. ₸. Места есть не всем — уточняй в своём вузе.'],rentL:['Аренда 1-комн. (медиана)','Аренда 2-комн. (медиана)','Аренда 3-комн. (медиана)','Общежитие (верхняя граница)'],fHome:'Родной город',search:'Найти город',nothing:'Ничего не найдено',fNow:'Куда думаешь уехать',fSpec:'Сфера',fParents:'Дома могу жить у родителей',perMonth:'тыс. ₸ в месяц',
 cmpNote:'Источники: БНС (зарплаты и прожиточный минимум, III кв. 2026), Krisha.kz (медиана аренды на 25.11.2026). Зарплата по сфере — средняя по отрасли в этом регионе из бюллетеней БНС за III кв. 2026 (stat.gov.kz, 09.12.2026). Если в регионе в отрасли меньше 300 работников, данных мало — тогда берём оценку: средняя по отрасли в РК × уровень зарплат региона, и ставим «*». «Начинающий» = средняя × 0,72 (медиана 332 259 ₸ / средняя 463 834 ₸ по РК). «На руки» = минус ОПВ 10%, ВОСМС 2% и ИПН 10% после вычета 30 МРП (129 750 ₸), по правилам 2026 года. Для райцентров берём данные области.',
 rSal:'Зарплата в сфере',rReg:'Средняя зарплата региона',rRent:'Аренда 1-комн. (медиана)',rLife:'Прожиточный минимум',rArea:'Данные по',k:'тыс. ₸',
 vMore:(h,n,d)=>`Зарплата в городе ${h} может быть ниже, но после жилья и расходов там остаётся на ${d} тыс. ₸ больше, чем в городе ${n}.`,
@@ -96,7 +96,7 @@ stBefore:'до сервиса',stAfter:'после сервиса',stN:'отве
 dtTitle:'Данные.',dtLead:'Откуда берутся цифры в Тамыре.',dtYes:'Что собираем',dtNo:'Что не собираем никогда',
 yes:['Выбранные города и сферу — только для расчёта, не сохраняем','Текст обращения в организацию — готовится на твоём устройстве, мы его не получаем','Анонимные ответы замера без привязки к человеку','Имя и e-mail — только если сам создашь аккаунт (необязательно)'],
 no:['Фамилию','Номер телефона','Геолокацию','Школу и данные электронного дневника'],
-dtSrc:'Источники данных',src:[['Источник','Что берём','Дата'],['БНС, stat.gov.kz','Средняя зарплата по регионам и отраслям','III кв. 2026, опубл. 09.12.2026'],['БНС, через NUR.KZ','Прожиточный минимум по регионам','III кв. 2026'],['Krisha.kz, через Finratings.kz','Медиана аренды 1-комн. по 20 городам','25.11.2026'],['enbek.kz','Вакансии по городам (ручной срез)','Подключим'],['Интервью и замер','Собственные данные команды','В работе']],
+dtSrc:'Источники данных',src:[['Источник','Что берём','Дата'],['БНС, stat.gov.kz','Средняя зарплата по регионам и отраслям','III кв. 2026, опубл. 09.12.2026'],['БНС, через NUR.KZ','Прожиточный минимум по регионам','III кв. 2026'],['<a href="https://krisha.kz/content/news/2026/arenda-kvartir-v-kazahstane-desheveet-chto-izmenilos-za-mesyac" target="_blank" rel="noopener">Krisha.kz</a>','Медиана аренды 1-, 2- и 3-комн. по 20 городам (цены объявлений)','25.11.2026'],['<a href="https://bes.media/news/defitsit-5176-mest-kak-v-kazahstane-reshayut-problemu-studencheskih-obschezhitiy/" target="_blank" rel="noopener">BES.media</a>','Стоимость общежитий вузов: Астана и Алматы 25–40 тыс. ₸, регионы 8–21,5 тыс. ₸ в месяц','2026–2027 уч. год, опубл. 31.08.2026']],
 abTitle:'О проекте.',abLead:'Сделано за 72 часа на YOUTHERA Hackathon 2026.',
 ab:[['Проблема','57,4% одиннадцатиклассников не планируют возвращаться в родной регион. Главная причина — не видят, куда расти дома.'],['Для кого','Школьники 16–17 лет, сейчас — в Актобе, которые выбирают, куда поступать и где потом работать.'],['Метрика','Школьник может назвать две организации своей сферы в Актобе и знает, как обратиться хотя бы в одну. Меряем во вкладке «Замер» до и после.'],['Команда','Роли и вклад каждого — в README.'],['Использование ИИ','Код интерфейса написан с помощью Claude. Подробно — в README.'],['Код','<a href="https://github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates" target="_blank" rel="noopener">github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates</a>']],
 foot:'Тамыр · демо для YOUTHERA Hackathon 2026'},
@@ -171,7 +171,7 @@ srcT:'Цифрлар қайдан',srcMore:'Деректер туралы тол
 srcs:[['ҰСБ','Өңірлер мен салалар бойынша жалақы, ең төменгі күнкөріс деңгейі — 2026 ж. III тоқсан.'],['Krisha.kz','Қалалар бойынша 1 бөлмелі пәтер жалдаудың медианасы — 25.11.2026.'],['Салықтар 2026','МЗЖ 10%, МӘМС 2%, ЖТС 10–15%, АЕК 4 325 ₸.']],
 endT:'Өз қалаң үшін есептеп көр',endGo:'Есептеуге өту',
 cmpTitle:'Айына саған қанша қалады',cmpLead:'Үйде және кетуді ойлаған қалаңда. Жалдау мен ең төменгі күнкөріс деңгейінен кейін, ҰСБ және Krisha.kz 2026 жылғы деректері бойынша. Кету де қалыпты таңдау.',askBtn:'Ұйымға хат дайындау',howT:'Қалай есептелді',cityBtn:'Қаланың артықшылықтары мен картасы',lgRent:'Жалдау',lgLife:'Ең төменгі күнкөріс',lgLeft:'Қалатыны',fSum:v=>`${v} мың ₸ жалақыдан`,
-fHome:'Туған қала',search:'Қаланы табу',nothing:'Ештеңе табылмады',fNow:'Қайда кетуді ойлайсың',fSpec:'Сала',fParents:'Үйде ата-анаммен тұра аламын',perMonth:'мың ₸ айына',
+fHouse:'Қайда тұрасың',house:['1 бөлмелі пәтер','2 бөлмелі пәтер','3 бөлмелі пәтер','Жатақхана'],houseNote:['Жалдау — Krisha.kz медианасы, 25.11.2026.','Жалдау — Krisha.kz медианасы, 25.11.2026. Екеуара жалдауға болады — онда соманы өзің бөл.','Жалдау — Krisha.kz медианасы, 25.11.2026.','ЖОО жатақханасы — оқысаң. Қалалар бойынша бағалар жарияланбайды: 2026–2027 диапазонының жоғарғы шегін аламыз (BES.media): Астана мен Алматы 40 мың ₸-ге дейін, басқа өңірлер 21,5 мың ₸-ге дейін. Орын бәріне жетпейді — өз ЖОО-ңнан нақтыла.'],rentL:['1 бөлмелі жалдау (медиана)','2 бөлмелі жалдау (медиана)','3 бөлмелі жалдау (медиана)','Жатақхана (жоғарғы шегі)'],fHome:'Туған қала',search:'Қаланы табу',nothing:'Ештеңе табылмады',fNow:'Қайда кетуді ойлайсың',fSpec:'Сала',fParents:'Үйде ата-анаммен тұра аламын',perMonth:'мың ₸ айына',
 cmpNote:'Дереккөздер: ҰСБ (жалақы және ең төменгі күнкөріс деңгейі, 2026 ж. III тоқсан), Krisha.kz (25.11.2026 жалдау медианасы). Сала бойынша жалақы — ҰСБ бюллетеньдеріндегі осы өңірдегі саланың орташа жалақысы, 2026 ж. III тоқсан (stat.gov.kz, 09.12.2026). Өңірде салада 300-ден аз қызметкер болса, деректер аз — онда бағалауды аламыз: ҚР-дағы саланың орташасы × өңірдің жалақы деңгейі, және «*» қоямыз. «Жаңа бастаған» = орташа × 0,72 (ҚР бойынша медиана 332 259 ₸ / орташа 463 834 ₸). «Қолға» = МЗЖ 10%, МӘМС 2% және 30 АЕК (129 750 ₸) шегерімінен кейінгі ЖТС 10%, 2026 жылғы ережелер бойынша. Аудан орталықтары үшін облыс деректері алынады.',
 rSal:'Саладағы жалақы',rReg:'Өңірдің орташа жалақысы',rRent:'1 бөлмелі жалдау (медиана)',rLife:'Ең төменгі күнкөріс деңгейі',rArea:'Деректер бойынша',k:'мың ₸',
 vMore:(h,n,d)=>`${h} қаласында жалақы төмен болуы мүмкін, бірақ тұрғын үй мен шығындардан кейін ${n} қаласынан ${d} мың ₸ артық қалады.`,
@@ -196,7 +196,7 @@ stBefore:'сервиске дейін',stAfter:'сервистен кейін',s
 dtTitle:'Деректер.',dtLead:'Тамырдағы сандар қайдан алынады.',dtYes:'Не жинаймыз',dtNo:'Ешқашан жинамаймыз',
 yes:['Таңдалған қалалар мен сала — тек есептеу үшін, сақталмайды','Ұйымға хаттың мәтіні — сенің құрылғыңда дайындалады, біз оны алмаймыз','Адамға байланбаған анонимді өлшем жауаптары','Аты мен e-mail — тек өзің аккаунт ашсаң (міндетті емес)'],
 no:['Тегі','Телефон нөмірі','Геолокация','Мектеп және электрондық күнделік деректері'],
-dtSrc:'Деректер көздері',src:[['Көзі','Не аламыз','Күні'],['ҰСБ, stat.gov.kz','Өңірлер мен салалар бойынша орташа жалақы','2026 ж. III тоқсан, 09.12.2026'],['ҰСБ, NUR.KZ арқылы','Өңірлер бойынша ең төменгі күнкөріс деңгейі','2026 ж. III тоқсан'],['Krisha.kz, Finratings.kz арқылы','20 қала бойынша 1 бөлмелі жалдау медианасы','25.11.2026'],['enbek.kz','Қалалар бойынша бос орындар (қолмен)','Қосамыз'],['Сұхбаттар мен өлшем','Команданың өз деректері','Жұмыста']],
+dtSrc:'Деректер көздері',src:[['Көзі','Не аламыз','Күні'],['ҰСБ, stat.gov.kz','Өңірлер мен салалар бойынша орташа жалақы','2026 ж. III тоқсан, 09.12.2026'],['ҰСБ, NUR.KZ арқылы','Өңірлер бойынша ең төменгі күнкөріс деңгейі','2026 ж. III тоқсан'],['<a href="https://krisha.kz/content/news/2026/arenda-kvartir-v-kazahstane-desheveet-chto-izmenilos-za-mesyac" target="_blank" rel="noopener">Krisha.kz</a>','20 қала бойынша 1, 2 және 3 бөлмелі жалдау медианасы (хабарландыру бағалары)','25.11.2026'],['<a href="https://bes.media/news/defitsit-5176-mest-kak-v-kazahstane-reshayut-problemu-studencheskih-obschezhitiy/" target="_blank" rel="noopener">BES.media</a>','ЖОО жатақханалары: Астана мен Алматы 25–40 мың ₸, өңірлер 8–21,5 мың ₸ айына','2026–2027 оқу жылы, 31.08.2026']],
 abTitle:'Жоба туралы.',abLead:'YOUTHERA Hackathon 2026 барысында 72 сағатта жасалды.',
 ab:[['Мәселе','11-сынып оқушыларының 57,4%-ы туған өңіріне оралуды жоспарламайды. Басты себеп — үйде қайда өсуге болатынын көрмейді.'],['Кімге арналған','Қайда оқуға түсіп, кейін қайда жұмыс істейтінін таңдап жүрген 16–17 жастағы оқушылар, қазір — Ақтөбеде.'],['Метрика','Оқушы Ақтөбеде өз салаңдағы екі ұйымды атап, кем дегенде біреуіне қалай хабарласуды біледі. «Өлшем» бөлімінде дейін және кейін өлшейміз.'],['Команда','Әр адамның рөлі мен үлесі — README-де.'],['ЖИ қолдану','Интерфейс коды Claude көмегімен жазылды. Толығырақ — README-де.'],['Код','<a href="https://github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates" target="_blank" rel="noopener">github.com/hackathon-kz/youthera-hackathon-2026-463-gentle-mates</a>']],
 foot:'Тамыр · YOUTHERA Hackathon 2026 үшін демо'}
@@ -211,7 +211,7 @@ const GEO={oral:[51.2333,51.3667],aktobe:[50.2839,57.167],atyrau:[47.1068,51.903
 
 let lang='ru',topic=null,when=null,ans=[null,null];
 const HOME='aktobe'; // родной город закреплён: Тамыр сделан для школьников Актобе
-const st={home:HOME,now:null,spec:null};
+const st={home:HOME,now:null,spec:null,house:'1'};
 const $=id=>document.getElementById(id);
 const t=k=>T[lang][k];
 const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
@@ -302,7 +302,7 @@ function renderCompare(){
   /* Полоса = вся зарплата: аренда + прожиточный минимум + остаток. Обе полосы в одном масштабе (по большей зарплате) */
   const mx=Math.max(hs,ns,1),flow=(id,sal,rent,pm)=>{const sum=Math.max(sal,rent+pm),k=sal/mx*100/sum,[a,b,c]=$(id).querySelectorAll('i');
     a.style.width=rent*k+'%';b.style.width=pm*k+'%';c.style.width=Math.max(0,sal-rent-pm)*k+'%'};
-  flow('fHome',hs,hr,h.pm);flow('fNow',ns,n.rent,n.pm);
+  flow('fHome',hs,hr,h.pm);flow('fNow',ns,R.nr,n.pm);
   $('sHome').textContent=t('fSum')(th(hs));$('sNow').textContent=t('fSum')(th(ns));
   replay($('verdict'),'replay');
   const vk=R.verdict;
@@ -314,7 +314,7 @@ function renderCompare(){
   renderSaved();
   const r=(a,b,c)=>`<div class="row"><span class="h">${a}</span><b>${b}</b><b>${c}</b></div>`;
   $('rows').innerHTML=`<div class="row head"><span></span><b>${esc(H)}</b><b>${esc(N)}</b></div>`+
-    r(t('rSal')+(R.real?'':' *'),th(hs),th(ns))+r(t('lgLeft'),lh,ln)+r(t('rReg'),th(h.wage),th(n.wage))+r(t('rRent'),th(hr),th(n.rent))+r(t('rLife'),th(h.pm),th(n.pm))+
+    r(t('rSal')+(R.real?'':' *'),th(hs),th(ns))+r(t('lgLeft'),lh,ln)+r(t('rReg'),th(h.wage),th(n.wage))+r(t('rentL')[HOUSING.indexOf(st.house)],th(hr),th(R.nr))+r(t('rLife'),th(h.pm),th(n.pm))+
     `<div class="row"><span class="h">${t('rArea')}</span><span class="note">${reg(h)}</span><span class="note">${reg(n)}</span></div>`;
 }
 
@@ -416,7 +416,7 @@ function applyLang(){
   document.documentElement.lang=lang==='kk'?'kk':'ru';document.body.classList.toggle('kk',lang==='kk');
   document.querySelectorAll('[data-i]').forEach(el=>{const v=T[lang][el.dataset.i];if(typeof v==='string')el.innerHTML=v});
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===lang));
-  renderLanding();renderStatic();renderCompare();renderCity();route();
+  renderLanding();renderStatic();renderHouse();renderCompare();renderCity();route();
 }
 
 
@@ -443,11 +443,16 @@ $('shareBtn').onclick=()=>{const b=$('shareBox'),x=shareText();$('shText').value
 $('shCopy').onclick=async()=>{try{await navigator.clipboard.writeText($('shText').value);$('shCopy').textContent=t('shDone')}catch(e){$('shText').select();$('shCopy').textContent=t('shSel')}
   setTimeout(()=>$('shCopy').textContent=t('shCopy'),2000)};
 /* Ссылка на этот же расчёт: города, сфера и переключатели в адресе (без личных данных) */
-function calcState(){return{h:st.home,n:st.now,s:st.spec,p:+$('parents').checked,j:+$('junior').checked,r:+$('net').checked}}
+function calcState(){return{h:st.home,n:st.now,s:st.spec,p:+$('parents').checked,j:+$('junior').checked,r:+$('net').checked,a:st.house}}
+/* Выбор жилья: квартира 1/2/3 комнаты или общежитие. Влияет на расход «аренда» в обоих городах */
+function renderHouse(){const i=HOUSING.indexOf(st.house);
+  $('house').innerHTML=t('house').map((x,j)=>`<button type="button" class="chip" data-house="${HOUSING[j]}" aria-pressed="${j===i}">${x}</button>`).join('');
+  $('houseNote').textContent=t('houseNote')[i]}
+$('house').onclick=e=>{const b=e.target.closest('[data-house]');if(!b)return;st.house=b.dataset.house;renderHouse();renderCompare()};
 const calcLink=()=>{const c=calcState();return SITE_URL+'?'+new URLSearchParams(Object.entries(c).map(([k,v])=>[k,String(v)])).toString()+'#compare'};
 function applyCalc(raw){
   const c=parseCalc(raw);if(!c)return false;
-  if(c.n===HOME)return false;st.home=HOME;st.now=c.n;st.spec=c.s;$('parents').checked=c.p==1;$('junior').checked=c.j!=0;$('net').checked=c.r!=0;
+  if(c.n===HOME)return false;st.home=HOME;st.now=c.n;st.spec=c.s;st.house=c.a;renderHouse();$('parents').checked=c.p==1;$('junior').checked=c.j!=0;$('net').checked=c.r!=0;
   if(P.home){P.home.draw();P.now.draw();P.spec.draw()}renderCompare();return true}
 $('linkBtn').onclick=async()=>{const b=$('linkBtn');try{await navigator.clipboard.writeText(calcLink());b.textContent=t('linkDone')}catch(e){prompt('',calcLink())}setTimeout(()=>b.textContent=t('linkBtn'),2000)};
 /* Мои расчёты: до 8 сравнений, только в localStorage этого браузера */

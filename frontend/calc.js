@@ -1,9 +1,9 @@
 /* Тамыр · данные и формулы расчёта.
    Подключается в index.html перед app.js. В Node экспортирует функции для тестов: node --test tests/calc.test.js */
 /* ================= РЕАЛЬНЫЕ ДАННЫЕ (тенге) =================
-   wage — средняя номинальная зарплата по региону, III кв. 2026, БНС (через Finratings.kz)
+   wage — средняя номинальная зарплата по региону, III кв. 2026, БНС: строка «Всего», лист 3 бюллетеня региона (ссылки — ai-worker/bns-sources.md); сверено 14.12.2026
    pm   — прожиточный минимум региона, III кв. 2026, БНС (через NUR.KZ)
-   rent — медианная аренда 1-комн. квартиры, Krisha.kz на 25.11.2026 (через Finratings.kz)
+   rent — медианная аренда 1-комн. квартиры, Krisha.kz на 25.11.2026: krisha.kz/content/news/2026/arenda-kvartir-v-kazahstane-desheveet-chto-izmenilos-za-mesyac; сверено 14.12.2026
    Для городов-райцентров берём данные их области. */
 const CITIES={ // [рус, каз, область рус, область каз, wage, pm, rent]
  oral:['Уральск','Орал','ЗКО','БҚО',395138,63796,130000],
@@ -37,6 +37,17 @@ const SPECS={ // [рус, каз, средняя по отрасли в РК, II
  agro:['Сельское хозяйство','Ауыл шаруашылығы',403738]
 };
 
+/* Аренда 2- и 3-комнатных квартир: медиана Krisha.kz на 25.11.2026 (тот же отчёт, что и 1-комн.).
+   [2-комн., 3-комн.], тенге в месяц. Это цены объявлений, а не заключённых договоров. */
+const RENT23={oral:[160000,200000],aktobe:[170000,200000],atyrau:[250000,250000],aktau:[170000,220000],karaganda:[200000,250000],
+ zhezkazgan:[180000,220000],kostanay:[200000,290000],petropavl:[160000,200000],kokshetau:[230000,290000],pavlodar:[220000,260000],
+ oskemen:[200000,250000],semey:[190000,210000],taldykorgan:[150000,200000],konaev:[180000,200000],taraz:[120000,150000],
+ kyzylorda:[140000,160000],turkistan:[120000,140000],astana:[300000,450000],almaty:[330000,450000],shymkent:[200000,210000]};
+/* Общежитие вуза, 2026–2027 уч. год: BES.media (31.08.2026) — в Астане и Алматы 25–40 тыс. ₸ в месяц, в остальных регионах 8–21,5 тыс.
+   Цен по каждому городу в открытых источниках нет, поэтому берём ВЕРХНЮЮ границу диапазона: остаток скорее занижен, чем завышен. */
+const DORM_BIG=40000,DORM_REG=21500;
+const HOUSING=['1','2','3','d']; // 1-, 2-, 3-комн. квартира или общежитие
+const rentOf=(k,a)=>a==='d'?(k==='astana'||k==='almaty'?DORM_BIG:DORM_REG):a==='2'?RENT23[k][0]:a==='3'?RENT23[k][1]:CITIES[k][6];
 const city=k=>{const c=CITIES[k];return{ru:c[0],kk:c[1],regRu:c[2],regKk:c[3],wage:c[4],pm:c[5],rent:c[6]}};
 /* Оценка зарплаты по сфере в регионе: отраслевая средняя по РК × (средняя по региону / средняя по РК).
    Это расчётная оценка, а не официальная цифра: БНС не публикует зарплату по отрасли для каждого города. */
@@ -103,22 +114,23 @@ function parseCalc(c){
   const h=String(c.h||''),n=String(c.n||''),s=String(c.s||'');
   if(!HOME_KEYS.includes(h)||!pairOk(h,n)||!Object.prototype.hasOwnProperty.call(SPECS,s))return null;
   const flag=(v,d)=>v===undefined||v===null||v===''?d:(v==1||v===true||v==='true')?1:0;
-  return{h,n,s,p:flag(c.p,0),j:flag(c.j,1),r:flag(c.r,1)};
+  const a=HOUSING.includes(String(c.a))?String(c.a):'1';
+  return{h,n,s,p:flag(c.p,0),j:flag(c.j,1),r:flag(c.r,1),a};
 }
 /* Зарплата с учётом переключателей: начинающий (медиана) и «на руки» */
 const payFor=(s,k,j,r,other)=>{let v=salary(s,k,other);if(j)v*=MED_RATIO;if(r)v=netPay(v);return Math.round(v)};
 /* Полный расчёт сравнения. Всё в тенге, кроме полей *K (тыс. ₸, как на экране) */
 function compare(c){
-  const h=city(c.h),n=city(c.n),hs=payFor(c.s,c.h,c.j,c.r,c.n),ns=payFor(c.s,c.n,c.j,c.r,c.h),hr=c.p?0:h.rent;
-  const lh=leftover(hs,hr,h.pm),ln=leftover(ns,n.rent,n.pm),lhK=th(lh),lnK=th(ln);
+  const h=city(c.h),n=city(c.n),hs=payFor(c.s,c.h,c.j,c.r,c.n),ns=payFor(c.s,c.n,c.j,c.r,c.h),a=c.a||'1',hr=c.p?0:rentOf(c.h,a),nr=rentOf(c.n,a);
+  const lh=leftover(hs,hr,h.pm),ln=leftover(ns,nr,n.pm),lhK=th(lh),lnK=th(ln);
   /* Порог: зарплата в другом городе, при которой там оставалось бы столько же, сколько дома */
-  const need=n.rent+n.pm+lh;
-  return{real:isReal(c.s,c.h,c.n),hs,ns,hr,nr:n.rent,hpm:h.pm,npm:n.pm,lh,ln,lhK,lnK,diffK:Math.abs(lhK-lnK),need,needK:th(need),
+  const need=nr+n.pm+lh;
+  return{real:isReal(c.s,c.h,c.n),hs,ns,hr,nr,a,hpm:h.pm,npm:n.pm,lh,ln,lhK,lnK,diffK:Math.abs(lhK-lnK),need,needK:th(need),
     showNeed:lh>0,verdict:verdictKey(lhK,lnK)};
 }
 /* Поиск по списку: регистр, ё/е и казахские буквы не мешают (Ақтөбе ≈ актобе) */
 const KZ={'ә':'а','ғ':'г','қ':'к','ң':'н','ө':'о','ұ':'у','ү':'у','һ':'х','і':'и','ё':'е','й':'и'};
 const norm=x=>String(x).toLowerCase().replace(/[әғқңөұүһіёй]/g,ch=>KZ[ch]).replace(/[^a-zа-я0-9]+/g,' ').trim();
 const matches=(hay,q)=>{const n=norm(q);return!n||norm(hay).includes(n)};
-if(typeof module!=='undefined')module.exports={REG_DATA,REG_SPEC,MIN_STAFF,hasReal,isReal,CITIES,SPECS,NAT_PM,NAT_WAGE,MED_RATIO,MRP,HOME_KEYS,city,salary,leftover,th,netPay,verdictKey,juniorNetLeft,
+if(typeof module!=='undefined')module.exports={RENT23,DORM_BIG,DORM_REG,HOUSING,rentOf,REG_DATA,REG_SPEC,MIN_STAFF,hasReal,isReal,CITIES,SPECS,NAT_PM,NAT_WAGE,MED_RATIO,MRP,HOME_KEYS,city,salary,leftover,th,netPay,verdictKey,juniorNetLeft,
   pairOk,parseCalc,payFor,compare,norm,matches};

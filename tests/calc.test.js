@@ -67,10 +67,10 @@ test('родной город — только регионы, без Астан
 
 test('ссылка: правильный расчёт читается, флаги приводятся к 0/1', () => {
   assert.deepEqual(parseCalc({ h: 'aktobe', n: 'astana', s: 'it', p: '0', j: '1', r: '1' }),
-    { h: 'aktobe', n: 'astana', s: 'it', p: 0, j: 1, r: 1 });
-  // без флагов — как на сайте по умолчанию: не у родителей, начинающий, на руки
+    { h: 'aktobe', n: 'astana', s: 'it', p: 0, j: 1, r: 1, a: '1' });
+  // без флагов — как на сайте по умолчанию: не у родителей, начинающий, на руки, 1-комн.
   assert.deepEqual(parseCalc({ h: 'oral', n: 'almaty', s: 'med' }),
-    { h: 'oral', n: 'almaty', s: 'med', p: 0, j: 1, r: 1 });
+    { h: 'oral', n: 'almaty', s: 'med', p: 0, j: 1, r: 1, a: '1' });
 });
 
 test('ссылка: мусор и одинаковые города отклоняются', () => {
@@ -134,4 +134,27 @@ test('поиск: регистр, ё и казахские буквы не ме�
   assert.ok(matches('Өскемен Усть-Каменогорск', 'усть каменогорск'));
   assert.ok(matches('Семей', ''));
   assert.ok(!matches('Астана', 'алматы'));
+});
+
+/* ===== Выбор жилья: 1/2/3-комн. (Krisha.kz, 25.11.2026) или общежитие (BES.media, 2026–2027) ===== */
+const { rentOf, RENT23 } = require('../frontend/calc.js');
+test('аренда по типу жилья: 1-комн. по умолчанию, 2- и 3-комн. из таблицы Krisha', () => {
+  assert.equal(rentOf('aktobe', '1'), 135000);
+  assert.equal(rentOf('aktobe', '2'), 170000);
+  assert.equal(rentOf('astana', '3'), 450000);
+  assert.equal(Object.keys(RENT23).length, Object.keys(CITIES).length);
+});
+test('общежитие: Астана и Алматы 40 тыс., остальные 21,5 тыс. (верхняя граница диапазона)', () => {
+  assert.equal(rentOf('astana', 'd'), 40000);
+  assert.equal(rentOf('almaty', 'd'), 40000);
+  assert.equal(rentOf('aktobe', 'd'), 21500);
+  assert.equal(rentOf('shymkent', 'd'), 21500);
+});
+test('расчёт учитывает жильё в обоих городах; неизвестное значение = 1-комн.', () => {
+  const R = compare({ h: 'aktobe', n: 'astana', s: 'it', p: 0, j: 1, r: 1, a: 'd' });
+  assert.equal(R.hr, 21500); assert.equal(R.nr, 40000);
+  assert.equal(parseCalc({ h: 'aktobe', n: 'astana', s: 'it', a: '9' }).a, '1');
+  assert.equal(parseCalc({ h: 'aktobe', n: 'astana', s: 'it', a: '2' }).a, '2');
+  const P = compare({ h: 'aktobe', n: 'astana', s: 'it', p: 1, j: 1, r: 1, a: '3' });
+  assert.equal(P.hr, 0); assert.equal(P.nr, 450000);
 });
