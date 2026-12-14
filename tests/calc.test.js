@@ -6,10 +6,12 @@ const assert = require('node:assert/strict');
 const { juniorNetLeft, verdictKey, netPay, leftover, salary, city } = require('../frontend/calc.js');
 
 const cases = [
-  ['trade', 'aktobe', 262, 60],
-  ['trade', 'astana', 354, 49],
-  ['edu', 'aktobe', 179, -24],
-  ['edu', 'astana', 240, -65],
+  ['trade', 'aktobe', 210, 8],
+  ['trade', 'astana', 300, -6],
+  ['it', 'aktobe', 254, 52],
+  ['it', 'astana', 539, 234],
+  ['edu', 'aktobe', 209, 6],
+  ['edu', 'astana', 263, -43],
 ];
 
 for (const [spec, cityKey, sal, left] of cases) {
@@ -35,8 +37,16 @@ test('на руки: ОПВ 10%, ВОСМС 2%, ИПН 10% после вычет
   assert.equal(netPay(300000), 250575);
 });
 
-test('зарплата по сфере = средняя по отрасли × уровень региона', () => {
-  assert.equal(salary('trade', 'astana'), Math.round(461019 * city('astana').wage / 463834));
+const { REG_DATA, hasReal } = require('../frontend/calc.js');
+test('зарплата по сфере = реальная средняя БНС по отрасли в регионе, если работников ≥ 300', () => {
+  assert.equal(salary('trade', 'astana'), REG_DATA.astana.trade[0]);
+  assert.equal(salary('it', 'aktobe', 'astana'), REG_DATA.aktobe.it[0]);
+});
+
+test('нет реальных данных хотя бы в одном городе — оценка для обоих (сравниваем одинаково посчитанное)', () => {
+  assert.equal(hasReal('agro', 'turkistan'), false);
+  assert.equal(salary('agro', 'turkistan'), Math.round(403738 * city('turkistan').wage / 463834));
+  assert.equal(salary('agro', 'aktobe', 'turkistan'), Math.round(403738 * city('aktobe').wage / 463834));
 });
 
 /* ===== Калькулятор: выбор городов, ссылки, сохранённые расчёты, поиск ===== */
@@ -77,10 +87,11 @@ test('зарплата: переключатели «начинающий» и �
   assert.equal(payFor('it', 'astana', 1, 1), netPay(g * MED_RATIO));
 });
 
-test('пример с главной: Актобе → Астана, IT, начинающий, на руки = 267 / 333', () => {
+test('пример с главной: Актобе → Астана, IT, начинающий, на руки = 52 / 234', () => {
   const R = compare({ h: 'aktobe', n: 'astana', s: 'it', p: 0, j: 1, r: 1 });
-  assert.equal(th(R.hs), 470); assert.equal(th(R.ns), 639);
-  assert.equal(R.lhK, 267); assert.equal(R.lnK, 333);
+  assert.equal(R.real, true);
+  assert.equal(th(R.hs), 254); assert.equal(th(R.ns), 539);
+  assert.equal(R.lhK, 52); assert.equal(R.lnK, 234);
   assert.equal(R.verdict, 'less');
 });
 

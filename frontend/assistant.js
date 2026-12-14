@@ -4,7 +4,7 @@
    Пока ASSISTANT_URL пустой, кнопка «Помощник» на сайте скрыта; на localhost и с ?ai=1 она видна для проверки.
    Удалить помощника: убрать <script src="assistant.js"> и assistant.css из index.html. */
 (()=>{
-  const ASSISTANT_URL=''; // адрес ai-worker после деплоя, например 'https://tamyr-ai.<аккаунт>.workers.dev'
+  const ASSISTANT_URL='https://tamyr-ai.skeptik-mesta1.workers.dev'; // адрес ai-worker после деплоя, например 'https://tamyr-ai.<аккаунт>.workers.dev'
   const local=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname)||new URLSearchParams(location.search).has('ai');
   if(!ASSISTANT_URL&&!local)return;
   if(typeof parseCalc!=='function'||typeof compare!=='function')return;

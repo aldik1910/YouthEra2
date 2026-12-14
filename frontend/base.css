@@ -295,3 +295,7 @@ footer{border-top:1px solid var(--line);padding:24px 0 40px;font-size:13px;color
 .okBtns{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:8px}
 .popAsk{margin-top:8px;font:inherit;font-weight:700;color:#fff;background:#0071e3;border:0;border-radius:8px;padding:6px 10px;cursor:pointer}
 .popAsk:focus-visible{outline:2px solid #0071e3;outline-offset:2px}
+
+/* Родной город закреплён: поле без выбора */
+.pick.fixed>button{cursor:default;opacity:1}
+.pick.fixed>button:hover{border-color:var(--line)}

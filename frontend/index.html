@@ -27,7 +27,6 @@
         <button type="button" data-lang="kk" aria-pressed="false">Қаз</button>
         <button type="button" data-lang="ru" aria-pressed="true">Рус</button>
       </div>
-      <div id="authSlot"></div>
       <button type="button" class="theme" id="theme" aria-label="Тема: светлая или тёмная">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
         <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
@@ -51,7 +50,6 @@
       <div class="bars" id="reasons"></div>
       <p class="note" data-i="rsSrc" style="margin-bottom:0"></p>
     </div>
-    <div class="sect"><h3 style="font-size:22px;margin-bottom:8px" data-i="ownTitle"></h3><p class="note" style="margin:0" data-i="ownText"></p></div>
   </div>
 </section>
 
@@ -80,8 +78,7 @@
     <ol class="steps">
       <li><span class="k" aria-hidden="true">1</span><h3 data-i="s1t"></h3><p data-i="s1d"></p><a href="#compare" data-i="s1a"></a></li>
       <li><span class="k" aria-hidden="true">2</span><h3 data-i="sCt"></h3><p data-i="sCd"></p><a href="#city" data-i="sCa"></a></li>
-      <li><span class="k" aria-hidden="true">3</span><h3 data-i="s2t"></h3><p data-i="s2d"></p><a href="#people" data-i="s2a"></a></li>
-      <li><span class="k" aria-hidden="true">4</span><h3 data-i="s3t"></h3><p data-i="s3d"></p><a href="#compare" data-i="s3a"></a></li>
+      <li><span class="k" aria-hidden="true">3</span><h3 data-i="s3t"></h3><p data-i="s3d"></p><a href="#compare" data-i="s3a"></a></li>
     </ol>
   </div></div>
   <div class="lsec"><div class="wrap pos">
@@ -128,15 +125,13 @@
       <div class="lg" aria-hidden="true"><span><i style="background:var(--mute)"></i><b data-i="lgRent" style="font-weight:500"></b></span><span><i style="background:light-dark(#c7c7cc,#48484a)"></i><b data-i="lgLife" style="font-weight:500"></b></span><span><i style="background:var(--blue)"></i><b data-i="lgLeft" style="font-weight:500"></b></span></div>
       <p class="verdict" id="verdict"></p>
       <p class="need hidden" id="need"></p>
-      <p class="acts2"><button class="cta" type="button" id="shareBtn" data-i="shBtn">Отправить родителям</button><button class="cta ghost" type="button" id="saveBtn" data-i="saveBtn">Сохранить расчёт</button><a class="cta ghost" href="#city" id="cityBtn" data-i="cityBtn"></a><a class="cta ghost" href="#people" id="askBtn" data-i="askBtn">Спросить человека из своей сферы</a></p>
+      <p class="acts2"><button class="cta" type="button" id="shareBtn" data-i="shBtn">Отправить родителям</button><button class="cta ghost" type="button" id="saveBtn" data-i="saveBtn">Сохранить расчёт</button><a class="cta ghost" href="#city" id="cityBtn" data-i="cityBtn"></a></p>
       <div class="sect hidden" id="shareBox" style="margin-top:14px;background:var(--bg)">
         <p class="note" style="margin-top:0" data-i="shHint">Готовое сообщение для семейного чата — с цифрами и источниками.</p>
         <textarea id="shText" readonly style="min-height:150px"></textarea>
         <p style="display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 0">
           <button class="cta" type="button" id="shCopy" data-i="shCopy">Скопировать</button>
           <button class="cta ghost" type="button" id="linkBtn" data-i="linkBtn">Скопировать ссылку</button>
-          <a class="cta link" id="shTg" target="_blank" rel="noopener">Telegram ›</a>
-          <a class="cta link" id="shWa" target="_blank" rel="noopener">WhatsApp ›</a>
         </p>
       </div>
       <details class="how"><summary data-i="howT">Как посчитано</summary>
@@ -167,89 +162,17 @@
       <p class="sub" data-i="ctOrgSub"></p>
       <div class="ogrid">
         <div id="cMap" role="region" aria-label="Карта"></div>
-        <div><div class="olist" id="cList"></div><p class="ostat" id="cStat"></p>
-          <p style="margin:14px 0 0"><a class="cta ghost" id="c2gis" target="_blank" rel="noopener" data-i="ct2gis"></a></p></div>
+        <div><div class="olist" id="cList"></div><p class="ostat" id="cStat"></p></div>
       </div>
     </div>
   </div>
 </section>
 
-<section class="page hidden" id="p-people">
-  <div class="wrap">
-    <h2 data-i="pplTitle">Поговорить с тем, кто работает в твоей сфере дома.</h2>
-    <p class="lead" data-i="pplLead">Мы не показываем выдуманных людей. Оставь запрос — его передадут местному наставнику, который согласился отвечать.</p>
-    <div class="grid2" style="margin-top:40px">
-      <div class="sect" style="margin:0" id="reqForm">
-        <div class="field"><span data-i="ctCity">Город</span><div id="rCity"></div></div>
-        <div class="field"><span data-i="fSpec">Сфера</span><div id="rSpec"></div></div>
-        <label class="field"><span data-i="rOrg">Организация — необязательно</span><input type="text" id="rOrgIn" maxlength="120" autocomplete="off"></label>
-        <div class="field"><span data-i="rTopic">О чём спросить</span><div class="chips" id="topics"></div></div>
-        <label class="field"><span data-i="rMsg">Пара слов о себе — необязательно</span><textarea id="rText" maxlength="400"></textarea></label>
-        <label class="field"><span data-i="rContact">Куда тебе ответить — необязательно</span><input type="text" id="rContactIn" autocomplete="off" placeholder="@username"></label>
-        <p class="note hidden" id="rErr" style="color:#e30000" data-i="rErr">Выбери город, сферу и тему.</p>
-        <button class="cta" type="button" id="rSend" data-i="rSend">Подготовить обращение</button>
-      </div>
-      <div class="sect hidden" style="margin:0" id="reqOk">
-        <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="margin-bottom:12px"><circle cx="32" cy="32" r="30" fill="var(--blue-soft)"/><path d="M20 33l8 8 16-17" stroke="var(--blue)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-        <h3 style="font-size:28px" data-i="okTitle">Обращение готово. Отправь его сам.</h3>
-        <p class="lead" style="font-size:19px" id="okText"></p>
-        <div id="okAction"></div>
-        <p class="note" id="okNote"></p>
-        <button class="cta link" type="button" id="rAgain" data-i="rAgain">Новый запрос ›</button>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 4. Пробы (в разработке) ===== -->
-<section class="page hidden" id="p-trials">
-  <div class="wrap">
-    <h2><span data-i="trTitle">Попробовать профессию в своём городе.</span> <span class="soon" data-i="soon">Скоро</span></h2>
-    <p class="lead" data-i="trLead">Безопасные форматы без трудового договора: экскурсия, день на работе, учебная задача на 5–20 часов. Только проверенные организации и встречи в группе.</p>
-    <div class="grid3" style="margin-top:40px" id="trTiles"></div>
-    <div class="sect"><p class="note" style="margin:0" data-i="trNote">Организации появятся после пилота с работодателями. Нормы труда с 14 лет сверяем с adilet.zan.kz.</p></div>
-  </div>
-</section>
-
-<!-- ===== 5. Замер метрики (работает локально) ===== -->
-<section class="page hidden" id="p-survey">
-  <div class="wrap">
-    <h2 data-i="svTitle">Замер: видишь ли ты возможности дома?</h2>
-    <p class="lead" data-i="svLead">Три вопроса до и после использования сервиса. Анонимно: без имени, телефона и школы.</p>
-    <div class="grid2" style="margin-top:40px">
-      <div>
-        <div class="field"><span data-i="svWhen">Когда отвечаешь</span><div class="chips" id="svWhen"></div></div>
-        <div id="svQs"></div>
-        <button class="cta" type="button" id="svSend" style="margin-top:22px" data-i="svSend">Сохранить ответ</button>
-        <p class="note hidden" id="svErr" style="color:#e30000" data-i="svErr">Ответь на все вопросы.</p>
-        <p class="note hidden" id="svOk" data-i="svOk">Спасибо, ответ сохранён.</p>
-      </div>
-      <div class="sect" style="margin:0">
-        <h3 style="font-size:22px" data-i="mtTitle">Метрика проекта</h3>
-        <p class="note" data-i="mtText">Доля людей, которые могут назвать три карьерных пути в родном городе и зарплату по ним.</p>
-        <div class="stats" id="svStats"></div>
-        <p class="note" id="svNote" style="margin-top:16px"></p>
-      </div>
-    </div>
-    <div class="sect" style="margin-top:40px">
-      <h3 style="font-size:24px" data-i="susTitle">Оценка удобства (SUS)</h3>
-      <p class="note" data-i="susLead">Стандартный опросник из 10 вопросов. Ответь после того, как попробовал сервис: 1 — совсем не согласен, 5 — полностью согласен.</p>
-      <div id="susQs"></div>
-      <p style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin:20px 0 0"><button class="cta" type="button" id="susSend" data-i="susSend">Посчитать балл</button><span class="note hidden" id="susErr" style="color:#e30000" data-i="svErr">Ответь на все вопросы.</span></p>
-      <div class="stats" id="susStats"></div>
-    </div>
-  </div>
-</section>
-
-<!-- ===== 6. Данные и приватность ===== -->
+<!-- ===== Данные: источники ===== -->
 <section class="page hidden" id="p-data">
   <div class="wrap">
-    <h2 data-i="dtTitle">Данные и приватность.</h2>
-    <p class="lead" data-i="dtLead">Собираем минимум. Первая польза — без регистрации.</p>
-    <div class="grid2" style="margin-top:40px">
-      <div class="sect" style="margin:0"><h3 style="font-size:22px;margin-bottom:8px" data-i="dtYes">Что собираем</h3><ul class="list" id="dtYesL"></ul></div>
-      <div class="sect" style="margin:0"><h3 style="font-size:22px;margin-bottom:8px" data-i="dtNo">Что не собираем никогда</h3><ul class="list" id="dtNoL"></ul></div>
-    </div>
+    <h2 data-i="dtTitle">Данные.</h2>
+    <p class="lead" data-i="dtLead">Откуда берутся цифры в Тамыре.</p>
     <div class="sect">
       <h3 style="font-size:22px;margin-bottom:12px" data-i="dtSrc">Источники данных</h3>
       <div style="overflow-x:auto"><table class="tbl stack" id="dtTbl"></table></div>
@@ -261,53 +184,12 @@
 <section class="page hidden" id="p-about">
   <div class="wrap">
     <h2 data-i="abTitle">О проекте.</h2>
-    <p class="lead" data-i="abLead">Сделано за 72 часа на YOUTHERA Hackathon 2026.</p>
-    <div class="grid2" style="margin-top:40px" id="abTiles"></div>
     <div class="sect"><h3 style="font-size:24px;margin-bottom:12px" data-i="anTitle">Чем мы отличаемся от того, что уже есть</h3><div style="overflow-x:auto"><table class="tbl" id="anTbl"></table></div><p class="note" data-i="anNote" style="margin-bottom:0"></p></div>
-    <div class="sect"><h3 style="font-size:24px;margin-bottom:12px" data-i="imTitle">Внедрение</h3><ul class="list" id="imList"></ul></div>
-  </div>
-</section>
-<!-- ===== Аккаунт (только для вошедших) ===== -->
-<section class="page hidden" id="p-account">
-  <div class="wrap">
-    <h2 id="accTitle"></h2>
-    <p class="lead" data-i="accLead">Здесь хранятся твои запросы и результаты замеров.</p>
-    <div class="grid2" style="margin-top:40px">
-      <div class="sect" style="margin:0"><h3 style="font-size:22px;margin-bottom:8px" data-i="accReq">Мои запросы</h3><ul class="list" id="accReqL"></ul></div>
-      <div class="sect" style="margin:0"><h3 style="font-size:22px;margin-bottom:8px" data-i="accData">Мои данные</h3><ul class="list" id="accDataL"></ul>
-        <p style="display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0"><button class="cta link" type="button" id="accOut" data-i="logout">Выйти</button><button class="cta link" type="button" id="accDel" style="color:#e30000" data-i="accDel">Удалить аккаунт</button></p></div>
-    </div>
   </div>
 </section>
 </main>
 
-<!-- ===== Окно входа / регистрации ===== -->
-<div class="ov hidden" id="authOv" role="dialog" aria-modal="true" aria-labelledby="aTitle">
-  <div class="modal">
-    <button class="x" type="button" id="aClose" aria-label="Закрыть">×</button>
-    <h3 id="aTitle"></h3>
-    <p class="note" style="margin:0" id="aSub"></p>
-    <div class="seg2" id="aSeg"><i></i><button type="button" data-m="login" data-i="aLogin">Вход</button><button type="button" data-m="register" data-i="aReg">Регистрация</button></div>
-    <form id="aForm" novalidate>
-      <label class="field" id="fName"><span data-i="aName">Как к тебе обращаться</span><input type="text" id="aNameIn" autocomplete="nickname" maxlength="40"></label>
-      <label class="field"><span>E-mail</span><input type="text" id="aEmail" inputmode="email" autocomplete="email" placeholder="name@mail.kz"></label>
-      <div class="field" id="fPass"><span data-i="aPass">Пароль</span><div class="pw"><input type="password" id="aPassIn" autocomplete="current-password"><button type="button" id="aEye" aria-label="Показать пароль">👁</button></div></div>
-      <label class="ck2" id="fAge"><input type="checkbox" id="aAge"><span data-i="aAge">Мне есть 14 лет. Я согласен на обработку e-mail для входа — больше ничего о себе указывать не нужно.</span></label>
-      <p class="ferr" id="aErr" role="alert"></p>
-      <button class="cta wide" type="submit" id="aSubmit"></button>
-      <p style="text-align:center;margin:6px 0 0" id="fForgot"><button type="button" class="linkb" id="aForgot" data-i="aForgot">Забыли пароль?</button></p>
-    </form>
-    <div id="aSocial">
-      <div class="or" data-i="aOr">или</div>
-      <button type="button" class="tg sso" id="aGoogle"><svg width="20" height="20" viewBox="0 0 48 48" aria-hidden="true"><path fill="#FFC107" d="M43.6 20.5H42V20H24v8h11.3C33.7 32.7 29.2 36 24 36c-6.6 0-12-5.4-12-12s5.4-12 12-12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 12.9 4 4 12.9 4 24s8.9 20 20 20 20-8.9 20-20c0-1.3-.1-2.4-.4-3.5z"/><path fill="#FF3D00" d="m6.3 14.7 6.6 4.8C14.7 15.1 19 12 24 12c3.1 0 5.8 1.2 7.9 3.1l5.7-5.7C34 6.1 29.3 4 24 4 16.3 4 9.7 8.3 6.3 14.7z"/><path fill="#4CAF50" d="M24 44c5.2 0 9.9-2 13.4-5.2l-6.2-5.2C29.2 35.1 26.7 36 24 36c-5.2 0-9.6-3.3-11.3-8l-6.5 5C9.5 39.6 16.2 44 24 44z"/><path fill="#1976D2" d="M43.6 20.5H42V20H24v8h11.3c-.8 2.2-2.2 4.2-4.1 5.6l6.2 5.2C37 39.2 44 34 44 24c0-1.3-.1-2.4-.4-3.5z"/></svg><span data-i="aGoogle">Войти через Google</span></button>
-      <button type="button" class="tg sso hidden" id="aTg"><svg width="20" height="20" viewBox="0 0 24 24" fill="#229ED9"><path d="M12 0a12 12 0 1 0 0 24 12 12 0 0 0 0-24zm5.9 8.2-2 9.4c-.1.7-.5.8-1.1.5l-3-2.2-1.5 1.4c-.2.2-.3.3-.6.3l.2-3.1 5.6-5c.2-.2 0-.3-.4-.1l-6.9 4.3-3-.9c-.6-.2-.7-.6.1-1l11.6-4.5c.6-.2 1 .1.9.9z"/></svg><span data-i="aTg">Войти через Telegram</span></button>
-      <p class="note" style="text-align:center;margin:10px 0 0;font-size:13px" data-i="aSsoNote"></p>
-    </div>
-    <p class="note" style="text-align:center;margin:16px 0 0" data-i="aOpt">Вход необязателен: всё основное работает без аккаунта.</p>
-  </div>
-</div>
 
-<footer><div class="wrap"><p data-i="banner" style="margin:0 0 6px"></p><p data-i="foot" style="margin:0"></p></div></footer>
 
 <script src="calc.js"></script>
 <script src="app.js"></script>
