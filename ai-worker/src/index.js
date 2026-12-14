@@ -50,6 +50,31 @@ const SYSTEM = {
 - Ұйымдар тізімі бос болса, ұйым атама және 2GIS-тен іздеуді ұсын.`,
 };
 
+/* Режим «отчёт»: сравнение двух городов по фактам из Тамыра (БНС, Krisha.kz). Ответ — 4 блока с подписями,
+   чтобы сайт показал их карточками. */
+const SYSTEM_REPORT = {
+  ru: `Ты пишешь короткий отчёт для школьника 16–17 лет из Казахстана: сравнение двух городов для работы в его сфере.
+Правила:
+- Используй только факты из запроса (БНС и Krisha.kz). Не придумывай цифры, вакансии, организации, климат, экологию, цены, которых нет в запросе.
+- Будь честным и нейтральным: у каждого города назови и сильную, и слабую сторону, если факты это позволяют. Не уговаривай ни уехать, ни остаться.
+- Пиши просто, на «ты», без markdown, звёздочек и эмодзи. Суммы — в тыс. ₸, как в запросе. Всего до 170 слов.
+- Ровно четыре блока, каждый с новой строки и начинается с подписи и двоеточия:
+Деньги: зарплата и сколько остаётся в каждом городе, разница.
+Жильё: аренда и её доля в зарплате.
+Работа в сфере: средняя зарплата и число работников в сфере в каждом городе; если данных нет — так и скажи.
+Итог: кому какой город подойдёт больше и что проверить самому (1–2 предложения).`,
+  kk: `Сен Қазақстандағы 16–17 жастағы оқушыға қысқа есеп жазасың: оның саласында жұмыс істеу үшін екі қаланы салыстыру.
+Ережелер:
+- Тек сұраудағы фактілерді қолдан (ҰСБ және Krisha.kz). Сұрауда жоқ сандарды, бос орындарды, ұйымдарды, климатты, экологияны ойдан шығарма.
+- Әділ және бейтарап бол: фактілер мүмкіндік берсе, әр қаланың күшті де, әлсіз де жағын ата. Кетуге де, қалуға да үгіттеме.
+- Қарапайым жаз, «сен» деп, markdown-сыз, жұлдызшасыз, эмодзисіз. Сомалар — мың ₸, сұраудағыдай. Барлығы 170 сөзге дейін.
+- Дәл төрт блок, әрқайсысы жаңа жолдан, белгі мен қос нүктеден басталады:
+Ақша: әр қаладағы жалақы және қанша қалады, айырмасы.
+Тұрғын үй: жалдау және оның жалақыдағы үлесі.
+Саладағы жұмыс: әр қаладағы саладағы орташа жалақы және жұмыскерлер саны; дерек жоқ болса — солай айт.
+Қорытынды: қай қала кімге көбірек сай келеді және өзің нені тексеру керек (1–2 сөйлем).`,
+};
+
 const str = (v, max = 80) => (typeof v === 'string' ? v.replace(/[\u0000-\u001f<>]/g, ' ').trim().slice(0, max) : '');
 const num = v => (Number.isFinite(v) && Math.abs(v) < 1e5 ? Math.round(v) : null);
 
@@ -68,6 +93,39 @@ export function parseInput(body) {
   if (!home || !now || !spec || home === now) return null;
   const orgs = Array.isArray(body.orgs) ? body.orgs.map(o => str(o, 60)).filter(Boolean).slice(0, MAX_ORGS) : [];
   return { lang, home, now, spec, numbers, orgs, parents: body.parents === true };
+}
+
+/* Вход отчёта: два города с фактами. Числа — тыс. ₸ (численность — человек), null — данных нет */
+export function parseReport(body) {
+  if (!body || typeof body !== 'object' || body.mode !== 'report') return null;
+  const lang = body.lang === 'kk' ? 'kk' : 'ru';
+  const spec = str(body.spec), housing = str(body.housing, 40);
+  if (!spec || !housing || !Array.isArray(body.cities) || body.cities.length !== 2) return null;
+  const opt = v => (v === null || v === undefined ? null : Number.isFinite(v) && v >= 0 && v < 1e7 ? Math.round(v) : undefined);
+  const cities = [];
+  for (const c of body.cities) {
+    if (!c || typeof c !== 'object') return null;
+    const name = str(c.name);
+    const x = { name };
+    for (const k of ['wage', 'sal', 'rent', 'pm', 'left']) { const v = num(c[k]); if (v === null) return null; x[k] = v; }
+    for (const k of ['specWage', 'staff']) { const v = opt(c[k]); if (v === undefined) return null; x[k] = v; }
+    if (!name) return null;
+    x.parents = c.parents === true;
+    cities.push(x);
+  }
+  if (cities[0].name === cities[1].name) return null;
+  return { mode: 'report', lang, spec, housing, cities };
+}
+
+export function buildReport(i) {
+  const kk = i.lang === 'kk';
+  const line = c => kk
+    ? `${c.name}: өңірдегі орташа жалақы ${c.wage}; саладағы орташа жалақы ${c.specWage ?? 'дерек жоқ'}; саладағы жұмыскерлер ${c.staff ?? 'дерек жоқ'} адам; жаңа бастаған маманның қолға жалақысы ${c.sal}; жалдау ${c.rent}${c.parents ? ' (ата-анасымен тұрады)' : ''}; ең төменгі күнкөріс ${c.pm}; қалады ${c.left}.`
+    : `${c.name}: средняя зарплата в регионе ${c.wage}; средняя зарплата в сфере ${c.specWage ?? 'нет данных'}; работников в сфере ${c.staff ?? 'нет данных'} чел.; зарплата начинающего на руки ${c.sal}; аренда ${c.rent}${c.parents ? ' (живёт у родителей)' : ''}; прожиточный минимум ${c.pm}; остаётся ${c.left}.`;
+  return (kk
+    ? `Сала: ${i.spec}. Тұрғын үй: ${i.housing}. Сомалар мың ₸, айына. Дереккөздер: ҰСБ 2026 ж. III тоқсан, Krisha.kz 25.11.2026.\n`
+    : `Сфера: ${i.spec}. Жильё: ${i.housing}. Суммы в тыс. ₸ в месяц. Источники: БНС III кв. 2026, Krisha.kz на 25.11.2026.\n`)
+    + i.cities.map(line).join('\n');
 }
 
 export function buildPrompt(i) {
@@ -185,13 +243,13 @@ export default {
     if (Number(request.headers.get('Content-Length') || 0) > 4000) return json({ error: 'too_large' }, 413, c.headers);
 
     let input;
-    try { input = parseInput(await request.json()); } catch { input = null; }
+    try { const b = await request.json(); input = b && b.mode === 'report' ? parseReport(b) : parseInput(b); } catch { input = null; }
     if (!input) return json({ error: 'bad_input' }, 400, c.headers);
 
     const body = m => JSON.stringify({
-      system_instruction: { parts: [{ text: SYSTEM[input.lang] }] },
-      contents: [{ role: 'user', parts: [{ text: buildPrompt(input) }] }],
-      generationConfig: { maxOutputTokens: 1200, temperature: 0.4, ...(m[1] ? { thinkingConfig: m[1] } : {}) },
+      system_instruction: { parts: [{ text: (input.mode === 'report' ? SYSTEM_REPORT : SYSTEM)[input.lang] }] },
+      contents: [{ role: 'user', parts: [{ text: input.mode === 'report' ? buildReport(input) : buildPrompt(input) }] }],
+      generationConfig: { maxOutputTokens: input.mode === 'report' ? 1600 : 1200, temperature: 0.4, ...(m[1] ? { thinkingConfig: m[1] } : {}) },
     });
     const result = await race(env.GEMINI_API_KEY, body, Number(env.HEDGE_MS) || HEDGE_MS, Number(env.RETRY_MS) || RETRY_MS); // HEDGE_MS в env — только для тестов
     return json(result.ok ? { text: result.text, model: result.model, tried: result.tried } : result.err, result.ok ? 200 : 502, c.headers);

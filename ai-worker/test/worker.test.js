@@ -1,7 +1,7 @@
 // Тесты Worker без сети: fetch к Gemini подменяется заглушкой
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import worker, { parseInput, buildPrompt } from '../src/index.js';
+import worker, { parseInput, buildPrompt, parseReport, buildReport } from '../src/index.js';
 
 const ORIGIN = 'http://localhost:8000';
 const env = { GEMINI_API_KEY: 'test-key', ALLOWED_ORIGINS: ORIGIN };
@@ -168,4 +168,37 @@ test('3.8 и сильные запасные перегружены — отве
     return new Response(JSON.stringify({ error: { message: 'high demand' } }), { status: 503 }); };
   const d = await (await worker.fetch(req(good), { ...env, RETRY_MS: '50' })).json();
   assert.equal(d.model, 'gemini-2.5-flash');
+});
+
+/* Режим «отчёт»: сравнение двух городов */
+const rep = { mode: 'report', lang: 'ru', spec: 'Медицина', housing: '1-комн. квартира', cities: [
+  { name: 'Актобе', wage: 410, specWage: 300, staff: 15000, sal: 193, rent: 0, pm: 67, left: 126, parents: true },
+  { name: 'Атырау', wage: 750, specWage: 383, staff: 12013, sal: 230, rent: 180, pm: 67, left: -16 }] };
+
+test('parseReport: два разных города, числа проверяются, null = нет данных', () => {
+  assert.ok(parseReport(rep));
+  assert.equal(parseReport({ ...rep, cities: [rep.cities[0]] }), null);
+  assert.equal(parseReport({ ...rep, cities: [rep.cities[0], { ...rep.cities[1], name: 'Актобе' }] }), null);
+  assert.equal(parseReport({ ...rep, cities: [rep.cities[0], { ...rep.cities[1], rent: 'дорого' }] }), null);
+  assert.equal(parseReport({ ...rep, cities: [rep.cities[0], { ...rep.cities[1], staff: -5 }] }), null);
+  const i = parseReport({ ...rep, cities: [rep.cities[0], { ...rep.cities[1], specWage: null, staff: null }] });
+  assert.match(buildReport(i), /Атырау: .*в сфере нет данных/);
+});
+
+test('промпт отчёта содержит только присланные факты обоих городов', () => {
+  const p = buildReport(parseReport(rep));
+  assert.match(p, /Актобе: средняя зарплата в регионе 410/);
+  assert.match(p, /живёт у родителей/);
+  assert.match(p, /Атырау: .*остаётся -16/);
+  assert.match(p, /работников в сфере 12013/);
+});
+
+test('отчёт идёт с отдельной инструкцией и возвращает текст', async () => {
+  let sent;
+  globalThis.fetch = async (url, opts) => { sent = JSON.parse(opts.body);
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Деньги: …' }] } }] }), { status: 200 }); };
+  const r = await worker.fetch(req(rep), env);
+  assert.equal(r.status, 200);
+  assert.equal((await r.json()).text, 'Деньги: …');
+  assert.match(sent.system_instruction.parts[0].text, /Ровно четыре блока/);
 });
