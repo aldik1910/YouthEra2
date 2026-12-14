@@ -152,9 +152,14 @@ function race(key, body, hedgeMs = HEDGE_MS, retryMs = RETRY_MS) {
         }
         const data = await r.json().catch(() => null);
         const text = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-        // Пустой или заблокированный фильтром ответ — честно сообщаем, сайт покажет запасной текст
-        if (!text) return finish({ ok: false, err: { error: 'empty', reason: data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || null } });
-        finish({ ok: true, text: text.slice(0, 1500), model: m[0] });
+        // Пустой ответ (модель потратила лимит на «размышления», MAX_TOKENS, фильтр) — это сбой одной модели,
+        // а не всего запроса: записываем причину и пробуем следующую модель
+        if (!text) {
+          last = { error: 'empty', model: m[0], reason: data?.candidates?.[0]?.finishReason || data?.promptFeedback?.blockReason || null };
+          tried.push({ model: m[0], status: 'empty', reason: last.reason });
+          return 'next';
+        }
+        finish({ ok: true, text: text.slice(0, 1500), model: m[0], tried });
       }).catch(() => {
         if (!done) { last = { error: 'upstream_unreachable', model: m[0] }; tried.push({ model: m[0], status: 'timeout' }); }
         return 'next';
@@ -189,6 +194,6 @@ export default {
       generationConfig: { maxOutputTokens: 1200, temperature: 0.4, ...(m[1] ? { thinkingConfig: m[1] } : {}) },
     });
     const result = await race(env.GEMINI_API_KEY, body, Number(env.HEDGE_MS) || HEDGE_MS, Number(env.RETRY_MS) || RETRY_MS); // HEDGE_MS в env — только для тестов
-    return json(result.ok ? { text: result.text, model: result.model } : result.err, result.ok ? 200 : 502, c.headers);
+    return json(result.ok ? { text: result.text, model: result.model, tried: result.tried } : result.err, result.ok ? 200 : 502, c.headers);
   },
 };

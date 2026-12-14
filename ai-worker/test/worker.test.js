@@ -116,6 +116,18 @@ test('основная модель — gemini-3.8-flash в режиме low, в
   assert.equal(sent[0][1].generationConfig.thinkingConfig.thinkingLevel, 'low');
 });
 
+test('одна модель вернула пустой ответ — пробуем следующую, в ответе список попыток', async () => {
+  const urls = [];
+  globalThis.fetch = async (url) => { urls.push(url);
+    if (urls.length === 1) return new Response(JSON.stringify({ candidates: [{ finishReason: 'MAX_TOKENS', content: { parts: [] } }] }), { status: 200 });
+    return new Response(JSON.stringify({ candidates: [{ content: { parts: [{ text: 'Ок' }] } }] }), { status: 200 }); };
+  const r = await worker.fetch(req(good), env);
+  assert.equal(r.status, 200);
+  const d = await r.json();
+  assert.equal(d.model, 'gemini-3.6-flash');
+  assert.deepEqual(d.tried, [{ model: 'gemini-3.8-flash', status: 'empty', reason: 'MAX_TOKENS' }]);
+});
+
 test('модель снята (404) — сразу пробуем следующую', async () => {
   const urls = [];
   globalThis.fetch = async (url) => { urls.push(url);
