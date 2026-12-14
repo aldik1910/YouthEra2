@@ -83,14 +83,23 @@
     const body={lang:lg(),home:CITIES[c.h][i],now:CITIES[c.n][i],spec:SPECS[c.s][i],parents:!!c.p,
       numbers:{salHome:k(R.hs),salNow:k(R.ns),rentHome:k(R.hr),rentNow:k(R.nr),minHome:k(R.hpm),minNow:k(R.npm),leftHome:R.lhK,leftNow:R.lnK},
       orgs:await orgNames(c)};
-    const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),TIMEOUT);let msg=null;
-    try{
-      const r=await fetch(ASSISTANT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
-      const d=await r.json().catch(()=>({}));
-      if(r.ok&&d.text)last={key:keyOf(c),text:String(d.text)};
-      else msg=/^(429|503)$/.test(String(d.status||''))||(d.tried||[]).some(x=>x.status===503||x.status===429)?tx('busy'):tx('err');
-    }catch(e){msg=e.name==='AbortError'?tx('slow'):tx('err')}
-    finally{clearTimeout(timer);busy=false}
+    /* Gemini иногда ненадолго перегружается: при сбое сервера или сети молча повторяем запрос один раз.
+       Ошибки 4xx (неверный запрос, чужой домен) не повторяем — повтор их не исправит. Повтор — только если
+       первая попытка заняла меньше RETRY_IF_MS, чтобы общее ожидание не растянулось больше чем на ~2 минуты. */
+    const RETRY_IF_MS=45000,start=Date.now();let msg=null;
+    for(let attempt=0;attempt<2;attempt++){
+      const ctl=new AbortController(),timer=setTimeout(()=>ctl.abort(),TIMEOUT);let retry=false;msg=null;
+      try{
+        const r=await fetch(ASSISTANT_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body),signal:ctl.signal});
+        const d=await r.json().catch(()=>({}));
+        if(r.ok&&d.text)last={key:keyOf(c),text:String(d.text)};
+        else{msg=/^(429|503)$/.test(String(d.status||''))||(d.tried||[]).some(x=>x.status===503||x.status===429)?tx('busy'):tx('err');retry=r.status>=500}
+      }catch(e){msg=e.name==='AbortError'?tx('slow'):tx('err');retry=e.name!=='AbortError'}
+      finally{clearTimeout(timer)}
+      if(!retry||attempt>0||Date.now()-start>RETRY_IF_MS)break;
+      await new Promise(ok=>setTimeout(ok,2000));
+    }
+    busy=false;
     paint();if(msg)bubble('ai-sys ai-warn',msg);log.scrollTop=log.scrollHeight;
   }
 
